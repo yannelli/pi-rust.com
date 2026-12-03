@@ -4,7 +4,7 @@
   "version": "0.12.41",
   "publishedAt": "2026-12-03T03:32:41Z",
   "releaseUrl": "https://github.com/yannelli/pi-rust/releases/tag/v0.12.41",
-  "stars": 42,
+  "stars": 43,
   "license": "MIT",
   "assets": [
     {
@@ -79,14 +79,14 @@
   },
   "parity": {
     "url": "https://github.com/yannelli/pi-rust/issues/30",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "upstreamVersion": "1.7.0",
     "syncedVersion": "1.4.0",
     "syncedDate": "2026-10-27",
     "sections": [
       {
         "name": "Upstream commits",
-        "missing": 766,
+        "missing": 790,
         "onlyInPiRust": 0,
         "allowlisted": 6
       },
@@ -106,7 +106,7 @@
         "name": "Slash commands",
         "missing": 0,
         "onlyInPiRust": 1,
-        "allowlisted": 12
+        "allowlisted": 13
       },
       {
         "name": "Built-in tools",
