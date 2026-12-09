@@ -6,7 +6,8 @@
   // Serves /install.sh and /install.ps1 from the pi-rust repository, receives
   // /bug reports at /v1/bug-reports and install pings at /api/report-install,
   // serves the model catalog at /api/models/providers/<id> from the pi-rust
-  // model-catalog branch, runs accounts and session sharing (docs/accounts.md,
+  // model-catalog branch, answers the public usage counts at /api/stats
+  // (docs/stats.md), runs accounts and session sharing (docs/accounts.md,
   // docs/sharing.md) with an hourly cleanup and the admin area (docs/admin.md),
   // and hands everything else to dist/.
   "main": "worker/index.ts",
@@ -20,6 +21,7 @@
       "/v1/bug-reports",
       "/api/report-install",
       "/api/models/*",
+      "/api/stats",
       "/api/account/*",
       "/api/admin/*",
       "/oauth/*",

@@ -7,7 +7,8 @@
  * receives `/bug` reports at /v1/bug-reports (see bug-reports.ts), the opt-in
  * install telemetry ping at /api/report-install (see install-telemetry.ts), and
  * serves the model catalog at /api/models/providers/<id> (see model-catalog.ts),
- * counting each pi-rust client once a day (see catalog-clients.ts).
+ * counting each pi-rust client once a day (see catalog-clients.ts). It answers
+ * the public usage counts at /api/stats (see stats.ts).
  * Accounts (accounts/) and session sharing (share/) are described in
  * docs/accounts.md and docs/sharing.md, and the admin area (admin/) in
  * docs/admin.md. An hourly cron trigger deletes expired shares and sign-in rows
@@ -19,6 +20,7 @@ import { countCatalogClient } from './catalog-clients';
 import { cleanup } from './cleanup';
 import { handleInstallTelemetry, type InstallTelemetryEnv } from './install-telemetry';
 import { handleModelCatalog, type ModelCatalogEnv } from './model-catalog';
+import { handleStats, type StatsEnv } from './stats';
 import { handleDev } from './accounts/dev';
 import type { AdminEnv } from './admin/common';
 import { handleAdminApi } from './admin/routes';
@@ -36,7 +38,7 @@ interface ScheduledController {
   scheduledTime: number;
 }
 
-export interface Env extends BugReportEnv, InstallTelemetryEnv, ModelCatalogEnv, AccountEnv, AdminEnv {
+export interface Env extends BugReportEnv, InstallTelemetryEnv, ModelCatalogEnv, StatsEnv, AccountEnv, AdminEnv {
   ASSETS: Fetcher;
 }
 
@@ -57,6 +59,7 @@ export default {
       countCatalogClient(request, env, ctx);
       return handleModelCatalog(request, env);
     }
+    if (url.pathname === '/api/stats') return handleStats(request, env);
     const accounts = await accountRoute(url.pathname, request, env, ctx);
     if (accounts) return accounts;
     return env.ASSETS.fetch(request);

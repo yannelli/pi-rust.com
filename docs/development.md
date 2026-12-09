@@ -91,6 +91,7 @@ With the dev mailbox on, the Worker also answers these routes (`worker/accounts/
 | `{"action": "expire-device-code", "userCode"}` | Expires a pi CLI sign-in request |
 | `{"action": "expire-email-tokens", "email"}` | Expires the account's verify and reset links |
 | `{"action": "unindex-bug-report", "id"}` | Deletes a bug report's row, so the cleanup indexes it again |
+| `{"action": "catalog-clients", "rows"}` | Adds rows (`{day, client, version, platform, arch}`) to the daily client count and drops the cached `/api/stats` answer ([Usage Stats](stats.md)) |
 
 The `expire-` actions take an optional `at` (Unix ms) for the new expiry. The default is a second ago.
 

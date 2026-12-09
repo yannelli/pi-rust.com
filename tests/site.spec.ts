@@ -133,7 +133,7 @@ test('unknown pages are noindex', async ({ page }) => {
 
 test('no page scrolls sideways on a phone', async ({ page }) => {
   test.skip(test.info().project.name !== 'mobile', 'phone layout only');
-  for (const path of ['/', '/install/', '/docs/providers/', '/benchmarks/', '/changelog/', '/faq/', '/privacy/', '/terms/']) {
+  for (const path of ['/', '/install/', '/docs/providers/', '/benchmarks/', '/changelog/', '/faq/', '/stats/', '/privacy/', '/terms/']) {
     await page.goto(path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow, path).toBeLessThanOrEqual(0);

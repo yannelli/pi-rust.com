@@ -128,7 +128,8 @@ export async function devState(
     | { action: 'expire-share'; id: string; at?: number }
     | { action: 'expire-email-tokens'; email: string; at?: number }
     | { action: 'age-reauth' | 'unverify' | 'make-admin'; email: string }
-    | { action: 'unindex-bug-report'; id: string },
+    | { action: 'unindex-bug-report'; id: string }
+    | { action: 'catalog-clients'; rows: { day: string; client: string; version: string; platform: string; arch: string }[] },
 ): Promise<void> {
   const response = await request.post('/__dev/state', { data: state });
   expect(response.status()).toBe(200);

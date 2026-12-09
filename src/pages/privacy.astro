@@ -5,7 +5,7 @@ import { AUTHOR } from '../lib/site';
 
 // Each statement restates what docs/ and the Worker say is stored, who sees it, and for how long.
 // When that changes, change this page and EFFECTIVE with it.
-const EFFECTIVE = 'November 23, 2026';
+const EFFECTIVE = 'December 9, 2026';
 const CONTACT = PRIVACY_EMAIL;
 
 const description =
@@ -118,7 +118,7 @@ const headings = [
 
   <h3 id="model-catalog">Model catalog</h3>
   <p>pi-rust downloads its list of models from pi-rust.com, whether or not telemetry is on. Each request carries the pi-rust version, platform, and architecture in its user agent.</p>
-  <p>To estimate how many people use pi-rust each day, we combine your IP address, platform, and architecture with a random key that changes every day (UTC), and store a one-way hash of the result with the day and your pi-rust version, platform, and architecture. These records do not contain your IP address. Within an hour after a day ends, we delete that day’s key from the database. After that, we cannot match a hash to an IP address or to your hashes on other days, except through the database’s restore history, which lasts up to 30 days and which we do not use for this. We delete the records after 90 days. The admin area shows only totals: users per day, and the share of each version and platform. We also read Cloudflare’s count of these requests, which has no IP addresses.</p>
+  <p>To estimate how many people use pi-rust each day, we combine your IP address, platform, and architecture with a random key that changes every day (UTC), and store a one-way hash of the result with the day and your pi-rust version, platform, and architecture. These records do not contain your IP address. Within an hour after a day ends, we delete that day’s key from the database. After that, we cannot match a hash to an IP address or to your hashes on other days, except through the database’s restore history, which lasts up to 30 days and which we do not use for this. We delete the records after 90 days. The admin area shows only totals: users per day, and the share of each version and platform. The public <a href="/stats/">usage stats</a> page shows totals of the same kind to anyone. It leaves out today and any day with fewer than 5 users, and counts a version or platform with fewer than 5 users under Other. We also read Cloudflare’s count of these requests, which has no IP addresses.</p>
 
   <h3 id="email">When you email us</h3>
   <p>If you email us, we receive your address and your message, and use them to answer you. We keep other email while we need it to answer you or follow up. We keep a privacy request, our answer, and a record of how we handled it until the request and any appeal are resolved, or longer when the law requires a record.</p>
