@@ -4,7 +4,7 @@ description: "pi-rust uses your existing pi folder: logins, settings, models, ke
 group: "Get started"
 order: 3
 source: "README.md"
-ref: "main"
+ref: "v0.12.42"
 lead: true
 ---
 
