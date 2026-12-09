@@ -4,7 +4,7 @@ description: "The commands to start pi in a project, run one prompt, resume a se
 group: "Get started"
 order: 1
 source: "README.md"
-ref: "v0.12.42"
+ref: "v0.12.43"
 lead: true
 ---
 
