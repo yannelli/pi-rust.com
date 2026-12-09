@@ -4,7 +4,7 @@ description: "The Rust crates in the pi-rust workspace: pi-ai, pi-agent, pi-tui,
 group: "Reference"
 order: 50
 source: "README.md"
-ref: "v0.12.41"
+ref: "main"
 lead: true
 ---
 

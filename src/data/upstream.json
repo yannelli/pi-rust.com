@@ -695,6 +695,6 @@
     "crates/pi-coding-agent/docs/rpc.md": "v0.12.41",
     "crates/pi-coding-agent/docs/marketplace.md": "v0.12.41",
     "docs/extensions/native-protocol.md": "v0.12.41",
-    "README.md": "v0.12.41"
+    "README.md": "main"
   }
 }
