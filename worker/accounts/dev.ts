@@ -2,7 +2,8 @@
 //   GET  /__dev/mailbox?to=<email>   the account email the Worker would have sent, newest first
 //   POST /__dev/state                moves a row to a state a test cannot wait for (an expired device
 //                                    code, share, or email link, an old re-authentication, an unverified
-//                                    address, an admin, a bug report without its row)
+//                                    address, an admin, a bug report without its row), or adds rows
+//                                    to the daily client count and drops the cached /api/stats answer
 //   POST /__dev/cleanup              runs the hourly cleanup now, optionally as of {"now": <ms>}
 //   GET  /__dev/github/authorize     the fake GitHub's sign-in page, used when no GitHub app is set: a form
 //                                    for the GitHub account to sign in as, which posts to
@@ -10,6 +11,7 @@
 // Everywhere else they answer 404.
 
 import { cleanup, type CleanupEnv } from '../cleanup';
+import { purgeStats } from '../stats';
 import { base64url, fromBase64url, pkceChallenge } from './crypto';
 import { devMailboxOn } from './email';
 import type { GitHubClient } from './github';
@@ -99,7 +101,14 @@ export async function handleDev(request: Request, env: CleanupEnv): Promise<Resp
     return json(200, { ok: true, messages: results });
   }
   if (url.pathname === '/__dev/state' && request.method === 'POST') {
-    const body = (await request.json()) as { action?: string; email?: string; userCode?: string; id?: string; at?: number };
+    const body = (await request.json()) as {
+      action?: string;
+      email?: string;
+      userCode?: string;
+      id?: string;
+      at?: number;
+      rows?: { day: string; client: string; version: string; platform: string; arch: string }[];
+    };
     const email = (body.email ?? '').toLowerCase();
     const userCode = (body.userCode ?? '').toUpperCase().replace(/-/g, '');
     // An expiry time to set: `at`, or a second ago.
@@ -116,6 +125,13 @@ export async function handleDev(request: Request, env: CleanupEnv): Promise<Resp
       'make-admin': () => env.DB.prepare("UPDATE users SET role = 'admin' WHERE email = ?").bind(email).run(),
       // A report stored in R2 without its D1 row, as when the row failed to write; the cleanup adds it back.
       'unindex-bug-report': () => env.DB.prepare('DELETE FROM bug_reports WHERE id = ?').bind(body.id ?? '').run(),
+      // Clients on past days, which the public stats count; the next /api/stats request counts again.
+      'catalog-clients': async () => {
+        const insert = 'INSERT OR IGNORE INTO catalog_clients (day, client, version, platform, arch) VALUES (?, ?, ?, ?, ?)';
+        const rows = body.rows ?? [];
+        if (rows.length) await env.DB.batch(rows.map((row) => env.DB.prepare(insert).bind(row.day, row.client, row.version, row.platform, row.arch)));
+        await purgeStats(request.url);
+      },
     };
     const run = statements[body.action ?? ''];
     if (!run) return json(400, { ok: false, error: 'unknown_action' });

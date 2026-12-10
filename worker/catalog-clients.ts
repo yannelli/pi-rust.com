@@ -3,7 +3,8 @@
 // IP address, platform, and architecture, keyed with a random salt for the UTC day. The salt is in D1 only
 // for its day (the hourly cleanup deletes it after), and the IP address is never stored, so a hash cannot
 // be traced back to an address or linked to the same client on another day. The catalog response does not
-// wait for any of this. See docs/admin.md.
+// wait for any of this. The admin overview (worker/admin/versions.ts) and the public stats (worker/stats.ts)
+// read the counts with catalogUsage. See docs/admin.md and docs/stats.md.
 
 import { hmacHex, randomToken } from './accounts/crypto';
 import type { D1Database, ExecutionContext } from './accounts/env';
@@ -79,4 +80,33 @@ export function countCatalogClient(request: Request, env: CatalogClientEnv, ctx:
   const ip = request.headers.get('CF-Connecting-IP');
   if (!agent || !ip) return;
   ctx.waitUntil(recordCatalogClient(env.DB, ip, agent).catch((error) => console.error('catalog client count failed', (error as Error)?.message)));
+}
+
+/** The daily counts of some days, as the admin overview and the public stats read them. */
+export interface CatalogUsage {
+  /** Users (distinct clients) of each day that has any. */
+  days: Map<string, number>;
+  /** Users of each day and version. A client that updated during a day counts once for each version it ran. */
+  versions: { day: string; version: string; users: number }[];
+  /** Users of each day, platform, and architecture. The hash covers both, so a client has one of each. */
+  platforms: { day: string; platform: string; arch: string; users: number }[];
+}
+
+const number = (value: unknown) => Number(value ?? 0) || 0;
+
+/** The users of the days from `from` up to, not including, `until` (YYYY-MM-DD), in total, by version, and by platform. */
+export async function catalogUsage(db: D1Database, from: string, until: string): Promise<CatalogUsage> {
+  const [days, versions, platforms] = (
+    await db.batch([
+      db.prepare('SELECT day, COUNT(DISTINCT client) AS n FROM catalog_clients WHERE day >= ? AND day < ? GROUP BY day').bind(from, until),
+      // A row is already one client, day, and version.
+      db.prepare('SELECT day, version, COUNT(*) AS n FROM catalog_clients WHERE day >= ? AND day < ? GROUP BY day, version').bind(from, until),
+      db.prepare('SELECT day, platform, arch, COUNT(DISTINCT client) AS n FROM catalog_clients WHERE day >= ? AND day < ? GROUP BY day, platform, arch').bind(from, until),
+    ])
+  ).map((result) => result.results as Record<string, unknown>[]);
+  return {
+    days: new Map(days.map((row) => [String(row.day), number(row.n)])),
+    versions: versions.map((row) => ({ day: String(row.day), version: String(row.version), users: number(row.n) })),
+    platforms: platforms.map((row) => ({ day: String(row.day), platform: String(row.platform), arch: String(row.arch), users: number(row.n) })),
+  };
 }

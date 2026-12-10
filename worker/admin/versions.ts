@@ -3,13 +3,14 @@
 // `User-Agent: pi/<version> (<platform>; rust; <arch>)`, opt-in or not.
 //
 // - Users come from the catalog_clients table: one row per client, day, and version, where a client is a
-//   daily salted hash of its IP address, platform, and architecture (worker/catalog-clients.ts).
+//   daily salted hash of its IP address, platform, and architecture. catalogUsage in
+//   worker/catalog-clients.ts reads them, as it does for the public stats.
 // - The request total comes from Cloudflare's HTTP request analytics for the zone (GraphQL Analytics API),
 //   when the CLOUDFLARE_ANALYTICS_TOKEN secret is set. The query asks for the count and date only.
 // See docs/admin.md.
 
 import { ok } from '../accounts/http';
-import { dayOf } from '../catalog-clients';
+import { catalogUsage, dayOf, type CatalogUsage } from '../catalog-clients';
 import { chartStart, count, DAY, DAYS, dayKey, requireAdmin, type AdminContext } from './common';
 
 const GRAPHQL = 'https://api.cloudflare.com/client/v4/graphql';
@@ -64,41 +65,42 @@ async function catalogRequests(c: AdminContext, start: number, now: number): Pro
   }
 }
 
+/** Sums `rows` by `key`, most users first, then by key. */
+function ranked<T extends { users: number }>(rows: T[], key: (row: T) => string): { row: T; users: number }[] {
+  const sums = new Map<string, { row: T; users: number }>();
+  for (const row of rows) {
+    const sum = sums.get(key(row));
+    if (sum) sum.users += row.users;
+    else sums.set(key(row), { row, users: row.users });
+  }
+  return [...sums.entries()].sort(([a, left], [b, right]) => right.users - left.users || (a < b ? -1 : a > b ? 1 : 0)).map(([, sum]) => sum);
+}
+
 /** GET /api/admin/versions */
 export async function versions(c: AdminContext): Promise<Response> {
   await requireAdmin(c);
   const now = Date.now();
   const start = chartStart(now);
-  const from = dayKey(start);
   const today = dayOf(now);
   const db = c.env.DB;
-  const [requests, batch] = await Promise.all([
+  const [requests, usage, first] = await Promise.all([
     catalogRequests(c, start, now),
-    db.batch([
-      db.prepare('SELECT day, COUNT(DISTINCT client) AS n FROM catalog_clients WHERE day >= ? GROUP BY day').bind(from),
-      // A client counts once a day for each version it ran that day; a row is already one client, day, and version.
-      db.prepare('SELECT version, COUNT(*) AS n FROM catalog_clients WHERE day >= ? GROUP BY version ORDER BY n DESC, version').bind(from),
-      // The hash includes the platform and architecture, so a client has one of each.
-      db
-        .prepare('SELECT platform, arch, COUNT(*) AS n FROM (SELECT DISTINCT day, client, platform, arch FROM catalog_clients WHERE day >= ?) GROUP BY platform, arch ORDER BY n DESC, platform, arch')
-        .bind(from),
-      db.prepare('SELECT version, COUNT(DISTINCT client) AS n FROM catalog_clients WHERE day = ? GROUP BY version ORDER BY n DESC, version').bind(today),
-      db.prepare('SELECT MIN(day) AS first FROM catalog_clients'),
-    ]),
+    catalogUsage(db, dayKey(start), dayKey(now + DAY)),
+    db.prepare('SELECT MIN(day) AS first FROM catalog_clients').first<{ first: string | null }>(),
   ]);
-  const [days, byVersion, byPlatform, todayByVersion, first] = batch.map((result) => result.results as Record<string, string | number | null>[]);
-  const perDay = new Map(days.map((row) => [String(row.day), count(row.n)]));
+  // A client counts once a day for each version it ran that day, and has one platform and architecture.
+  const byVersion = (rows: CatalogUsage['versions']) => ranked(rows, (row) => row.version).map(({ row, users }) => ({ version: row.version, users }));
   return ok({
     users: {
-      today: perDay.get(today) ?? 0,
-      since: (first[0]?.first as string | null) ?? null,
+      today: usage.days.get(today) ?? 0,
+      since: first?.first ?? null,
       days: Array.from({ length: DAYS }, (_, index) => {
         const date = dayKey(start + index * DAY);
-        return { date, users: perDay.get(date) ?? 0 };
+        return { date, users: usage.days.get(date) ?? 0 };
       }),
-      versions: byVersion.map((row) => ({ version: String(row.version), userDays: count(row.n) })),
-      platforms: byPlatform.map((row) => ({ platform: String(row.platform), arch: String(row.arch), userDays: count(row.n) })),
-      todayVersions: todayByVersion.map((row) => ({ version: String(row.version), users: count(row.n) })),
+      versions: byVersion(usage.versions).map(({ version, users }) => ({ version, userDays: users })),
+      platforms: ranked(usage.platforms, (row) => `${row.platform}\n${row.arch}`).map(({ row, users }) => ({ platform: row.platform, arch: row.arch, userDays: users })),
+      todayVersions: byVersion(usage.versions.filter((row) => row.day === today)),
     },
     requests,
   });

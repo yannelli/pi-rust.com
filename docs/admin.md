@@ -112,6 +112,8 @@ The overview shows users today, the average users per day over the full days sin
 
 A user is one IP address, platform, and architecture on one UTC day. People behind one address on the same platform, such as an office, count once; one person on two networks counts twice. A client with `PI_CATALOG_URL` set to another server does not count.
 
+The public [usage stats](stats.md) page shows the same count to anyone. It leaves out today and any day under 5 users, and adds a version or platform under 5 users to `other`. It reads the count with the same `catalogUsage` as this overview, and none of the admin code.
+
 Counting began on 2026-11-23. The hours of that day before the first deploy were filled in once from Cloudflare's request analytics, with the same hash and that day's salt; no address was stored.
 
 ## Bug Report List

@@ -11,6 +11,7 @@
 - [Design](design.md)
 - [Search and Indexing](seo.md)
 - [Legal Pages](legal.md)
+- [Usage Stats](stats.md)
 
 ## Accounts
 

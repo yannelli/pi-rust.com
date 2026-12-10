@@ -55,7 +55,7 @@ The client treats a `404` as "use the bundled models", and keeps its cache on ot
 
 ## Users and Versions
 
-After each catalog request from pi-rust, the Worker counts the client once a day, as a daily salted hash of its IP address, platform, and architecture, with its version (`worker/catalog-clients.ts`). It stores no IP address, and the response does not wait for it. See [Admin Area](admin.md#users-and-versions).
+After each catalog request from pi-rust, the Worker counts the client once a day, as a daily salted hash of its IP address, platform, and architecture, with its version (`worker/catalog-clients.ts`). It stores no IP address, and the response does not wait for it. See [Admin Area](admin.md#users-and-versions) and [Usage Stats](stats.md).
 
 ## Checking the Catalog
 

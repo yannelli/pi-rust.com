@@ -1,0 +1,319 @@
+---
+import Docs from '../layouts/Docs.astro';
+import { SITE_REPO_URL } from '../lib/legal';
+import { RELEASE } from '../lib/site';
+
+// The counts come from /api/stats (worker/stats.ts) when the page loads; the page itself is static.
+// Hand-written copy: each claim about pi-rust is in its docs or changelog, and each claim about the count
+// is in worker/catalog-clients.ts, worker/stats.ts, and docs/stats.md.
+const description =
+  'How many pi-rust clients download the model catalog each day, and which versions and platforms they run. Totals only, for full UTC days.';
+
+const headings = [
+  { depth: 2, slug: 'versions', text: 'Versions' },
+  { depth: 2, slug: 'platforms', text: 'Platforms' },
+  { depth: 2, slug: 'how-users-are-counted', text: 'How users are counted' },
+  { depth: 2, slug: 'get-the-data', text: 'Get the data' },
+];
+---
+
+<Docs title="Usage stats" description={description} group="Usage" headings={headings} image="/og/stats.png">
+  <div slot="before" class="stats-top" data-stats data-release={RELEASE.version}>
+    <figure class="stats-card" aria-busy="true" data-stats-card>
+      <figcaption class="stats-card__caption">pi-rust users per day, last 30 full days (UTC)</figcaption>
+      <div class="stats-card__head">
+        <span class="stats-card__value" data-stats-value>-</span>
+        <span class="stats-card__note" data-stats-note>Loading the counts.</span>
+      </div>
+      <div class="stats-chart" data-stats-chart></div>
+      <div class="stats-chart__axis" data-stats-axis></div>
+      <details class="stats-card__table" data-stats-details hidden>
+        <summary>Show the numbers</summary>
+        <div class="table">
+          <table>
+            <thead><tr><th>Day (UTC)</th><th>Users</th></tr></thead>
+            <tbody data-stats-days></tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+    <noscript><p class="stats-noscript">Turn on JavaScript to see the counts, or read them from <a href="/api/stats">/api/stats</a>.</p></noscript>
+  </div>
+
+  <h2 id="versions">Versions</h2>
+  <p data-stats-versions-note>Users on the last full day, by the pi-rust version they ran.</p>
+  <ul class="stats-meters" data-stats-versions aria-label="Users by version"></ul>
+
+  <h2 id="platforms">Platforms</h2>
+  <p data-stats-platforms-note>Users on the last full day, by operating system and architecture.</p>
+  <ul class="stats-meters" data-stats-platforms aria-label="Users by platform"></ul>
+
+  <h2 id="how-users-are-counted">How users are counted</h2>
+  <p>
+    pi-rust 0.12.27 and later download newer models from the model catalog at pi-rust.com. A user here is one pi-rust client that
+    downloaded the catalog on that UTC day.
+  </p>
+  <ul>
+    <li>
+      The site tells clients apart by a one-way hash of the IP address, platform, and architecture, with a key that changes every
+      day. It does not store IP addresses, and a hash cannot link a client from one day to the next.
+    </li>
+    <li>
+      Several people on one network with the same platform, such as an office, count as one user. One person on two networks in a
+      day, or on two kinds of computer, counts as two.
+    </li>
+    <li>A client that sets <code>PI_CATALOG_URL</code> to another server is not counted.</li>
+    <li>
+      A day with fewer than 5 users shows as fewer than 5. A version or platform with fewer than 5 users that day is counted as
+      Other. So are versions newer than the latest release and platform names pi-rust does not send.
+    </li>
+    <li>A client that updated during the day counts once for each version it ran, so the version counts can add up to more than the users.</li>
+    <li>Today is left out until the day is over. The counts update at most once an hour.</li>
+    <li>Install telemetry, which is off unless you turn it on, is not part of these counts.</li>
+  </ul>
+
+  <h2 id="get-the-data">Get the data</h2>
+  <p>The same counts are at <code>/api/stats</code> as JSON:</p>
+  <pre><code>curl -s https://pi-rust.com/api/stats</code></pre>
+  <p>
+    The fields and the privacy rules are in <a href={`${SITE_REPO_URL}/blob/main/docs/stats.md`} rel="noopener">docs/stats.md</a> in the
+    site's repository.
+  </p>
+</Docs>
+
+<script>
+  import '../scripts/stats.ts';
+</script>
+
+<style is:global>
+  .stats-top {
+    max-width: var(--measure);
+    margin-top: 28px;
+  }
+
+  .stats-card {
+    display: grid;
+    gap: 14px;
+    padding: 24px 28px;
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+  }
+
+  .stats-card__caption {
+    color: var(--muted);
+    font-size: var(--t-13);
+  }
+
+  .stats-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+
+  .stats-card__value {
+    color: var(--ink);
+    font-size: var(--t-32);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stats-card__note {
+    color: var(--graphite);
+    font-size: var(--t-14);
+  }
+
+  /* One bar per day, ink on a hairline baseline. A day below the threshold is a short gray mark. */
+  .stats-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 128px;
+    border-bottom: 1px solid var(--hairline-strong);
+  }
+
+  .stats-chart__bar {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: var(--h, 0%);
+    border-radius: 3px 3px 0 0;
+    background: color-mix(in srgb, var(--ink) 82%, transparent);
+  }
+
+  .stats-chart__bar[data-hidden] {
+    height: 4px;
+    background: var(--hairline-strong);
+  }
+
+  .stats-chart__bar:hover {
+    background: var(--ink);
+  }
+
+  .stats-chart__bar:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    z-index: 2;
+    padding: 4px 8px;
+    border-radius: var(--r-sm);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .stats-chart > .stats-chart__bar:nth-child(-n + 3):hover::after {
+    left: 0;
+    transform: none;
+  }
+
+  .stats-chart > .stats-chart__bar:nth-last-child(-n + 3):hover::after {
+    right: 0;
+    left: auto;
+    transform: none;
+  }
+
+  .stats-chart__axis {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .stats-card__table summary {
+    color: var(--graphite);
+    font-size: var(--t-14);
+    cursor: pointer;
+  }
+
+  .stats-card__table .table {
+    max-height: 320px;
+    margin-top: 12px;
+    overflow: auto;
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+  }
+
+  .stats-card__table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--t-14);
+  }
+
+  .stats-card__table :is(th, td) {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--hairline);
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stats-card__table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .stats-noscript {
+    margin-top: 16px;
+    color: var(--graphite);
+  }
+
+  /* A ranked list: name, bar, count, and share of the day's users. */
+  .prose .stats-meters {
+    padding: 8px 0;
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    list-style: none;
+  }
+
+  .prose .stats-meters:empty {
+    display: none;
+  }
+
+  .prose .stats-meter {
+    display: grid;
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 3.5rem 3rem;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    padding: 6px 20px;
+    font-size: var(--t-14);
+  }
+
+  .stats-meter__name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .stats-meter__name > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stats-meter__name--mono > span:first-child {
+    font-family: var(--mono);
+  }
+
+  .stats-meter__tag {
+    padding: 0 7px;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--r-pill);
+    color: var(--graphite);
+    font-size: 0.75rem;
+  }
+
+  .stats-meter__track {
+    height: 8px;
+    border-radius: var(--r-pill);
+    background: var(--hover);
+  }
+
+  .stats-meter__fill {
+    display: block;
+    width: var(--w, 0%);
+    height: 100%;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--ink) 82%, transparent);
+  }
+
+  .stats-meter__count,
+  .stats-meter__share {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stats-meter__share {
+    color: var(--muted);
+  }
+
+  @media (max-width: 520px) {
+    .stats-card {
+      padding: 20px;
+    }
+
+    .stats-chart {
+      gap: 2px;
+    }
+
+    .prose .stats-meter {
+      grid-template-columns: minmax(0, 1fr) 3rem 2.75rem;
+      gap: 6px 12px;
+      padding: 8px 16px;
+    }
+
+    .stats-meter__track {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+</style>
