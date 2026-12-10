@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.44
+
+Released December 9, 2026.
+
+### Fixed
+
+- **acp:** wait past the stale period for the session map lock ([ef24b33](https://github.com/yannelli/pi-rust/commit/ef24b33d63a31ed12356f340448dd0f8abcf29fd))
+
 ## 0.12.43
 
 Released December 9, 2026.
