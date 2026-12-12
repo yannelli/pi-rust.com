@@ -79,16 +79,16 @@
   },
   "parity": {
     "url": "https://github.com/yannelli/pi-rust/issues/30",
-    "date": "2026-12-11",
-    "upstreamVersion": "1.9.1",
+    "date": "2026-12-12",
+    "upstreamVersion": "1.10.0",
     "syncedVersion": "1.4.0",
     "syncedDate": "2026-10-27",
     "sections": [
       {
         "name": "Upstream commits",
-        "missing": 895,
+        "missing": 914,
         "onlyInPiRust": 0,
-        "allowlisted": 6
+        "allowlisted": 7
       },
       {
         "name": "CLI flags",
@@ -116,13 +116,13 @@
       },
       {
         "name": "Model catalog",
-        "missing": 33,
+        "missing": 34,
         "onlyInPiRust": 25,
         "allowlisted": 0
       },
       {
         "name": "Extension API",
-        "missing": 0,
+        "missing": 2,
         "onlyInPiRust": 0,
         "allowlisted": 0
       },
