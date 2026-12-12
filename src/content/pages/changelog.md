@@ -3,6 +3,17 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.46
+
+Released December 11, 2026.
+
+### Fixed
+
+- **ai:** retry native Google MALFORMED_RESPONSE stops (upstream db5ee1b18) ([e9817ea](https://github.com/yannelli/pi-rust/commit/e9817ea87e5409810314eb71f173668b58e65503))
+- **ai:** retry Bedrock "Too many tokens" throttling (upstream 84975815b) ([33bb12c](https://github.com/yannelli/pi-rust/commit/33bb12ce84084cff17d10a65f131b3b8d07f20d6))
+- **ai:** detect OpenCode Go body size limit as context overflow (upstream e2e8a4fb2) ([95e383b](https://github.com/yannelli/pi-rust/commit/95e383b3779373bcc8931cca942070a60130e082))
+- **ai:** keep URL-safe base64 Google thought signatures on replay (upstream 5531da4d6) ([3b6694f](https://github.com/yannelli/pi-rust/commit/3b6694ff9a1f3bfa87da058808c33a57a494db2f))
+
 ## 0.12.45
 
 Released December 10, 2026.
