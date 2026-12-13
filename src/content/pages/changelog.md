@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.48
+
+Released December 12, 2026.
+
+### Added
+
+- **ai:** add GPT-6.3 Astra (upstream 03808d77c) ([a1fe028](https://github.com/yannelli/pi-rust/commit/a1fe028c63af6deb822369f0072764bf11801d98))
+
 ## 0.12.47
 
 Released December 11, 2026.
