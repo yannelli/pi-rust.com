@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.49
+
+Released December 13, 2026.
+
+### Fixed
+
+- **extensions:** enable slash command autocomplete in custom editors ([e79dd74](https://github.com/yannelli/pi-rust/commit/e79dd744696aec8a324c05741379095b39603a36))
+
 ## 0.12.48
 
 Released December 12, 2026.
