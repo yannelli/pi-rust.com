@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.51
+
+Released December 14, 2026.
+
+### Fixed
+
+- **ai:** send Codex system prompt as leading developer item (upstream edfe6b2ef) ([7893b78](https://github.com/yannelli/pi-rust/commit/7893b782fd2396a39654c80f2569752f252e4134))
+
 ## 0.12.50
 
 Released December 13, 2026.
