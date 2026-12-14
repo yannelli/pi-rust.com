@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.50
+
+Released December 13, 2026.
+
+### Fixed
+
+- **ai:** send strict on GitHub Copilot Responses tools (upstream e5c01ca6c) ([dfefd2f](https://github.com/yannelli/pi-rust/commit/dfefd2fb11c4020d4125330018fe6e80dbd2f703))
+
 ## 0.12.49
 
 Released December 13, 2026.
