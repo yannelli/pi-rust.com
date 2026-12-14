@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.52
+
+Released December 14, 2026.
+
+### Added
+
+- **mcp:** support the 2026-07-28 stateless revision (upstream 981a5ee96) ([17537e7](https://github.com/yannelli/pi-rust/commit/17537e7d60e8302d0d7ec8d2af6a02f8a7d94f6f))
+
 ## 0.12.51
 
 Released December 14, 2026.
