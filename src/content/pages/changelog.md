@@ -3,6 +3,22 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.54
+
+Released December 14, 2026.
+
+### Fixed
+
+- **ai:** keep Codex prompt cache across thinking level changes (upstream fcc33744b) ([7ad5875](https://github.com/yannelli/pi-rust/commit/7ad5875807d62ae07653eabe07b87963381110f2))
+
+## 0.12.53
+
+Released December 14, 2026.
+
+### Fixed
+
+- **extensions:** report idle in ctx.isIdle() during agent_settled ([3abb5b1](https://github.com/yannelli/pi-rust/commit/3abb5b1291c0727b5f17b9bad26b0de4e2570dbb))
+
 ## 0.12.52
 
 Released December 14, 2026.
