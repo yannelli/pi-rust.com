@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.56
+
+Released December 15, 2026.
+
+### Added
+
+- **ai:** keep the GitHub Copilot prompt cache across effort and tool changes (upstream d5b453814) ([9f418a9](https://github.com/yannelli/pi-rust/commit/9f418a9f4e2e50cb5422cfcb820d647e4c636def))
+
 ## 0.12.55
 
 Released December 14, 2026.
