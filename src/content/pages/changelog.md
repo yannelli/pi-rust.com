@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.55
+
+Released December 14, 2026.
+
+### Fixed
+
+- **ai:** pin Codex request effort to the initial selection (upstream a588a7bc4) ([c8d1363](https://github.com/yannelli/pi-rust/commit/c8d136381dec0a898d71b361e5fc2be379fc78b5))
+
 ## 0.12.54
 
 Released December 14, 2026.
