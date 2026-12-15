@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.58
+
+Released December 15, 2026.
+
+### Fixed
+
+- **extensions:** give custom editors the extension autocomplete chain ([0b79013](https://github.com/yannelli/pi-rust/commit/0b79013b5a099286b8dcdf17a57a0bfaec202c23))
+
 ## 0.12.57
 
 Released December 15, 2026.
