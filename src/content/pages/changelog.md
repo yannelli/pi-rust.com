@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.57
+
+Released December 15, 2026.
+
+### Added
+
+- **ai:** send strict tools to Claude on GitHub Copilot (upstream c815a3dfe) ([4742f3a](https://github.com/yannelli/pi-rust/commit/4742f3a3b2aee86d39baf198cd9c5ad65d3fd973))
+
 ## 0.12.56
 
 Released December 15, 2026.
