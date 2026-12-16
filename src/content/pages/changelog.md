@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.62
+
+Released December 16, 2026.
+
+### Added
+
+- **mcp:** answer extension results on the stateless revision (upstream 57310f8ce) ([3784107](https://github.com/yannelli/pi-rust/commit/378410796ac3898d35cdde8efc7fe275a717e6b9))
+
 ## 0.12.61
 
 Released December 15, 2026.
