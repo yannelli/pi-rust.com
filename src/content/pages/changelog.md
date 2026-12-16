@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.63
+
+Released December 16, 2026.
+
+### Changed
+
+- **tui:** reuse offscreen chat rows in fullscreen mode ([325801b](https://github.com/yannelli/pi-rust/commit/325801bc413add8178ae6a47c8366ec8a77a6166))
+
 ## 0.12.62
 
 Released December 16, 2026.
