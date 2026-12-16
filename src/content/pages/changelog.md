@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.59
+
+Released December 15, 2026.
+
+### Changed
+
+- **js:** move host reply payloads into Node wire frames ([2559cc9](https://github.com/yannelli/pi-rust/commit/2559cc9ee7d9abb23035fa57bd25aa36ce96ca93))
+
 ## 0.12.58
 
 Released December 15, 2026.
