@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.60
+
+Released December 15, 2026.
+
+### Fixed
+
+- **extensions:** send getTree to extensions as flat nodes ([e9c5e15](https://github.com/yannelli/pi-rust/commit/e9c5e153903126e85fe0853344faaf420a9abfb0))
+
 ## 0.12.59
 
 Released December 15, 2026.
