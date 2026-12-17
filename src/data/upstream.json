@@ -79,14 +79,14 @@
   },
   "parity": {
     "url": "https://github.com/yannelli/pi-rust/issues/30",
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "upstreamVersion": "1.10.0",
     "syncedVersion": "1.4.0",
     "syncedDate": "2026-10-27",
     "sections": [
       {
         "name": "Upstream commits",
-        "missing": 1018,
+        "missing": 1065,
         "onlyInPiRust": 0,
         "allowlisted": 7
       },
@@ -128,7 +128,7 @@
       },
       {
         "name": "Extension module exports",
-        "missing": 21,
+        "missing": 24,
         "onlyInPiRust": 12,
         "allowlisted": 1
       },
