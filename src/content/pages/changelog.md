@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.64
+
+Released December 17, 2026.
+
+### Added
+
+- **release:** publish Android builds for Termux on arm64 and x86_64 ([894c937](https://github.com/yannelli/pi-rust/commit/894c9375956a7e062561273faece6acd83ee39b4))
+
 ## 0.12.63
 
 Released December 16, 2026.
