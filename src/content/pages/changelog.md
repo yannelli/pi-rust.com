@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.65
+
+Released December 18, 2026.
+
+### Fixed
+
+- **extensions:** silence process warnings in the extension host ([06fabec](https://github.com/yannelli/pi-rust/commit/06fabeceb02ea3708da235328bf49929e247f5a3))
+
 ## 0.12.64
 
 Released December 17, 2026.
