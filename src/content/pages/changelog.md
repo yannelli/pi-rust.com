@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.67
+
+Released December 18, 2026.
+
+### Changed
+
+- **read:** bound local text scans while preserving full-file metadata ([3ea9242](https://github.com/yannelli/pi-rust/commit/3ea9242ed2f7129e04eca706772740b0207c8c12))
+
 ## 0.12.66
 
 Released December 18, 2026.
