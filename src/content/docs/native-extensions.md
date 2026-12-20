@@ -4,7 +4,7 @@ description: "Created 2026-10-29. Last updated 2026-11-02. A native extension is
 group: "Extensions"
 order: 41
 source: "docs/extensions/native-protocol.md"
-ref: "v0.12.69"
+ref: "v0.12.70"
 lead: false
 ---
 
@@ -65,7 +65,7 @@ A request that needs a ctx and arrives before the first event waits for that eve
 Requests that need a ctx:
 
 - `ui.notify`, `ui.select`, `ui.confirm`, `ui.input`, `ui.editor`, `ui.setStatus`, `ui.setTitle`, `ui.setEditorText`, `ui.getEditorText`, `ui.writeTerminal`, `ui.setWidget`, `ui.setFooter`, and `ui.custom`
-- `session.getEntries` and `session.getBranch`
+- `session.getEntries`, `session.getBranch`, and `session.findCustomMessageIds`
 - `model.get`, `model.set`, and `model.find`
 - `ctx.*`
 - `llm.complete`
@@ -431,6 +431,7 @@ The extension closes a panel with `ui.close`, and the `ui.custom` request then a
 | `session.appendEntry` | `{ customType, data? }` | `null` |
 | `event.context` | `{ eventId }` | the `context` of the `turn_end` or `agent_before_settle` event whose request is in progress (feature `contextEvents`) |
 | `session.getEntries` | `{}` | entries |
+| `session.findCustomMessageIds` | `{ customType: string, ids: string[] }` | distinct matching IDs (`string[]`) |
 | `session.getBranch` | `{ fromId? }` | entries from the root to the leaf |
 | `session.setName` / `session.getName` | `{ name }` / `{}` | `null` / string or `null` |
 | `model.get` / `model.set` | `{}` / `{ provider, id }` | model or `null` / boolean |
@@ -442,6 +443,12 @@ The extension closes a panel with `ui.close`, and the `ui.custom` request then a
 | `settings.get` | `{ namespace? }` | the merged global and project settings, or their `namespace` key |
 | `settings.set` | `{ namespace, value, scope?: "global" \| "project" }` | `null` |
 | `keybindings.get` | `{ ids?: string[] }` | key text by keybinding id, see [Renderers](#renderers) |
+
+Call `session.findCustomMessageIds` only when `initialize.features` includes that method name.
+It matches `custom_message` entries by exact `customType` and string `details.id` across the current session, including entries off the current branch.
+It returns only requested IDs that match, once each, in no guaranteed order; an empty request returns `[]`.
+No entry bodies are returned or loaded into the JavaScript history cache by this call.
+Treat a missing feature or failed request as unknown, not as an empty result.
 
 ### Settings
 
@@ -548,9 +555,9 @@ The part ids:
   - `-32004` for a server that is disabled, failed, or needs a sign-in, and when MCP support is off
   - `-32005` when `timeout` expires
   - `-32800` after `$/cancelRequest`
-  - `-32603` when the server fails the request
+  - `-32603` when the server fails the request; if the MCP JSON-RPC error includes `data`, pi forwards it unchanged in `error.data`
 - Upstream pi has no such method. pi-rust 0.12.1 and older answer `-32601`.
-- In JavaScript and TypeScript extensions, `pi.callMcpTool(server, tool, args?, { timeout?, signal? })` returns the same object. Its errors have the code as `error.code`.
+- In JavaScript and TypeScript extensions, `pi.callMcpTool(server, tool, args?, { timeout?, signal? })` returns the same object. Its errors have the code as `error.code` and optional MCP error data as `error.data`.
 
 ### Providers
 
