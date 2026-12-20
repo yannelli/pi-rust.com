@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.69
+
+Released December 19, 2026.
+
+### Fixed
+
+- **extensions:** load pi-claude-marketplace and pi-context-view ([695785c](https://github.com/yannelli/pi-rust/commit/695785c33754023f0eccb459e0122ed56b39b460))
+
 ## 0.12.68
 
 Released December 19, 2026.
