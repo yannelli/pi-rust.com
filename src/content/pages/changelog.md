@@ -3,6 +3,39 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.75
+
+Released December 21, 2026.
+
+### Fixed
+
+- **sdk:** give DefaultResourceLoader a runtime when it has file extensions ([86b5629](https://github.com/yannelli/pi-rust/commit/86b56299349c6117d104a0520898b08476277cb8))
+
+## 0.12.74
+
+Released December 21, 2026.
+
+### Changed
+
+- **pi-js:** transpile extension modules on worker threads ([cd88902](https://github.com/yannelli/pi-rust/commit/cd88902ef4c5d9c3618eec9704fa22af107ecddd))
+
+### Fixed
+
+- **js:** resolve a "#" imports target as a package name ([1f5e368](https://github.com/yannelli/pi-rust/commit/1f5e368a37a4da307ee9c5d2a2135760a19a3017))
+- **extensions:** load extensions once when the project needs a trust decision ([3467d4c](https://github.com/yannelli/pi-rust/commit/3467d4c5782a4d83a9c6b76ac9a9eeb1b518a397))
+
+## 0.12.73
+
+Released December 20, 2026.
+
+### Added
+
+- **ai,coding-agent:** add ultra, ultracode, and persistent thinking modes ([c7b6492](https://github.com/yannelli/pi-rust/commit/c7b6492a9687a5fd80cdb748b4c53d5b4d39e28f))
+
+### Fixed
+
+- **ai,coding-agent:** address the GPT-6.3 Astra review of the thinking modes ([6e1c27f](https://github.com/yannelli/pi-rust/commit/6e1c27f28c7ba39e96c83d496785e58a148ddba6))
+
 ## 0.12.72
 
 Released December 20, 2026.

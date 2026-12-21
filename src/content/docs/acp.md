@@ -4,7 +4,7 @@ description: "pi --mode acp runs pi as an Agent Client Protocol (ACP) server ove
 group: "Editors and tools"
 order: 31
 source: "crates/pi-coding-agent/docs/acp.md"
-ref: "v0.12.72"
+ref: "v0.12.75"
 lead: false
 ---
 
@@ -74,7 +74,7 @@ Each model in `models.availableModels` and in the choices of the Model option ha
 - `reasoningEfforts`: each level has `id` and `label`. The level that pi would use with that model also has `default`.
 - `reasoningEffort`: the level that pi would use with that model.
 
-Paseo uses them to show the thinking choices of each model. The Thinking option shows the levels of the current model.
+Paseo uses them to show the thinking choices of each model. The Thinking option shows the levels of the current model. The levels include the [thinking modes](/docs/providers/#thinking-modes-pi-rust-extension) of the model, with the labels Ultra, Ultracode, and Persistent.
 
 Model labels use the display names of the providers. Catalog variants with a `fast` segment in their ID have a ⚡ label. ACP has no standard field for a model icon.
 
