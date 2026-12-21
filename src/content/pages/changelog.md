@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.12.76
+
+Released December 21, 2026.
+
+### Fixed
+
+- **coding-agent:** find Git Bash of git on PATH on Windows (upstream e8ee38887) ([13ec2bb](https://github.com/yannelli/pi-rust/commit/13ec2bb90897087f5002396db735c894a3b9e0be))
+
 ## 0.12.75
 
 Released December 21, 2026.
