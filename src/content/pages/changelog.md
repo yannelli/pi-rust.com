@@ -3,6 +3,20 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.2
+
+Released December 22, 2026.
+
+### Added
+
+- **durable:** pending namespaces whose tools arrive late (upstream d3a56cf94) ([4fe5e3b](https://github.com/yannelli/pi-rust/commit/4fe5e3badf6f9c64ab172d519fd0bec1fea91d1d))
+- **coding-agent:** pending namespaces for MCP servers that are still connecting ([9eddfcd](https://github.com/yannelli/pi-rust/commit/9eddfcd5ee00ddec1891ac52544ae238ab5e10a5))
+- **ai:** add Claude Opus 5.6 and Sonnet 5.6 (upstream d115dd497) ([9cf6fb0](https://github.com/yannelli/pi-rust/commit/9cf6fb0bb9af24f894158e6a4bdf6862f2e38fab))
+
+### Fixed
+
+- **ai:** remember Claude strict tool rejections per session and handle schema_enforcement_failed (upstream 45344bd3a, upstream 0f4cef67b) ([875f5ae](https://github.com/yannelli/pi-rust/commit/875f5aea6923afceadec7ffab10e83b470ecbea4))
+
 ## 0.13.1
 
 Released December 22, 2026.
