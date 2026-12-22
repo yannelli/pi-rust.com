@@ -3,6 +3,15 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.3
+
+Released December 22, 2026.
+
+### Fixed
+
+- **ai:** keep the declared schema dialect in non-strict Anthropic tools (upstream 4245b07b4) ([64d843c](https://github.com/yannelli/pi-rust/commit/64d843c006381e67abffb4416ae5dc82b17977a9))
+- **ai:** keep root additionalProperties in non-strict Anthropic tools (upstream aa47cedce) ([29d352a](https://github.com/yannelli/pi-rust/commit/29d352aae3583f364fa3d1a3973f5bebaf41d5d6))
+
 ## 0.13.2
 
 Released December 22, 2026.
