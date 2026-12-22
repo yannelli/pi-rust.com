@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.1
+
+Released December 22, 2026.
+
+### Fixed
+
+- **durable:** tell the model to call script-only tools from codemode (upstream c97567e53) ([0981765](https://github.com/yannelli/pi-rust/commit/0981765f2b2e6fb89ae5dea1f17e0d2e77c0f9e8))
+
 ## 0.13.0
 
 Released December 22, 2026.
