@@ -4,11 +4,11 @@ description: "pi-rust uses your existing pi folder: logins, settings, models, ke
 group: "Get started"
 order: 3
 source: "README.md"
-ref: "v0.13.5"
+ref: "v0.13.6"
 lead: true
 ---
 
-pi-rust reads the same files as upstream pi, so the two can use one setup. To use a different folder in place of `~/.pi/agent`, set `PI_CODING_AGENT_DIR`.
+pi-rust reads the same files as upstream pi, so the two can use one setup. To use a different folder in place of `~/.pi/agent`, set `PI_CODING_AGENT_DIR` or pass `--agent-dir <dir>`, which takes precedence.
 
 | Path | Contents |
 | --- | --- |

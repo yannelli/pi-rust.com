@@ -4,7 +4,7 @@ description: "It downloads the latest release for your platform. It compares the
 group: "Get started"
 order: 2
 source: "crates/pi-coding-agent/docs/install.md"
-ref: "v0.13.5"
+ref: "v0.13.6"
 lead: false
 ---
 
@@ -161,7 +161,7 @@ On Windows, use the `.zip` file name.
 
 ## Build from source
 
-You need Rust 1.85 or newer.
+You need Rust 1.88 or newer.
 
 ```sh
 cargo install --path crates/pi-coding-agent

@@ -3,6 +3,18 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.6
+
+Released December 23, 2026.
+
+### Added
+
+- **coding-agent:** add --agent-dir and carry it in the resume command (upstream dd71a6fc7) ([7d18e5e](https://github.com/yannelli/pi-rust/commit/7d18e5e610bdb5bd2139295d988d5c8c6fd9baea))
+
+### Fixed
+
+- **deps:** upgrade wasmi, zip, p521, url, serde_json and curve25519-dalek for security advisories ([aa645f9](https://github.com/yannelli/pi-rust/commit/aa645f97d5cd9c059d81bcba47a903cf0640cdf8))
+
 ## 0.13.5
 
 Released December 22, 2026.
