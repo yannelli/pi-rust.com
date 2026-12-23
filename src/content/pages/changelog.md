@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.5
+
+Released December 22, 2026.
+
+### Fixed
+
+- **mcp:** stop what a stdio MCP server started when it exits first ([f500ff1](https://github.com/yannelli/pi-rust/commit/f500ff1524f85c22abb1b95fc2a5281bba26aac2))
+
 ## 0.13.4
 
 Released December 22, 2026.
