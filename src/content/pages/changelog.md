@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.7
+
+Released December 23, 2026.
+
+### Fixed
+
+- **ai:** omit temperature for Claude Sonnet 5 (upstream 4b9777737) (#453) ([29776f9](https://github.com/yannelli/pi-rust/commit/29776f91ec1c1649f929dc7a6fa476c4d9323031))
+
 ## 0.13.6
 
 Released December 23, 2026.
