@@ -3,6 +3,21 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.10
+
+Released December 24, 2026.
+
+### Added
+
+- **pi-js:** scan CommonJS export names ([55d1d68](https://github.com/yannelli/pi-rust/commit/55d1d682b52a26d794c88e584d4271a184266644))
+
+### Fixed
+
+- skip unmatched tool results ([4e4ee5b](https://github.com/yannelli/pi-rust/commit/4e4ee5bcc4318b2d89abc999c62f2131505b20f9))
+- **pi-js:** match Node require cycle errors ([fb8033f](https://github.com/yannelli/pi-rust/commit/fb8033f942e4a9e088a5c36f4ff2a548cb9cd071))
+- **pi-js:** fail only importers of missing names ([1482d70](https://github.com/yannelli/pi-rust/commit/1482d70fe127f888113a399d633cac0b939539d5))
+- **pi-js:** run imported CommonJS files in order ([091b756](https://github.com/yannelli/pi-rust/commit/091b756fa9ef72621431d3f505f3caa926a25726))
+
 ## 0.13.9
 
 Released December 24, 2026.
