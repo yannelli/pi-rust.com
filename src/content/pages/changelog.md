@@ -3,6 +3,20 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.13
+
+Released December 24, 2026.
+
+### Added
+
+- **quickjs:** word parser and RegExp errors like V8 ([d5f3775](https://github.com/yannelli/pi-rust/commit/d5f377533ba6f80db35d134095c0a3cb493b17c8))
+- **http:** parse with llhttp ([f69ce5c](https://github.com/yannelli/pi-rust/commit/f69ce5cfdc1d3411b99a8676dd84c41c41ec43e5))
+
+### Changed
+
+- **quickjs:** index global variables by name ([65c1bc5](https://github.com/yannelli/pi-rust/commit/65c1bc5ad7e2328a09dc91e38912a5129a537ce9))
+- **quickjs:** restore parse and throw speed ([654f544](https://github.com/yannelli/pi-rust/commit/654f544e0f1f176a26cbea85b170c2eb1afc041b))
+
 ## 0.13.12
 
 Released December 24, 2026.
