@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.12
+
+Released December 24, 2026.
+
+### Fixed
+
+- **coding-agent:** satisfy Clippy 1.101 in the footer ([aca0b7a](https://github.com/yannelli/pi-rust/commit/aca0b7a26d5a9eff7bc97ff629fd073e2f8d55fa))
+
 ## 0.13.11
 
 Released December 24, 2026.
