@@ -4,7 +4,7 @@ description: "Created 2026-10-29. Last updated 2026-11-02. A native extension is
 group: "Extensions"
 order: 41
 source: "docs/extensions/native-protocol.md"
-ref: "v0.13.8"
+ref: "v0.13.9"
 lead: false
 ---
 
@@ -240,6 +240,21 @@ The ctx snapshot is `{ cwd, mode, hasUI, model, scopedModels, thinkingLevel, ses
 - `terminalHeight` is the terminal height in rows in `tui` mode, else `null`. It is also `null` when the host does not know the height.
 - `flags` maps each flag of this extension to its value.
 - `footer` is `{ gitBranch, sessionStats?, runState? }`, when the host supplies it.
+
+#### Footer data
+
+In the TUI, `footer.sessionStats` contains the same data as `getSessionStats()` in a JavaScript footer. Read it from the event snapshot and subscribe to `footer_changed` for updates between turns. Older hosts may omit fields.
+
+| Fields | Meaning |
+| --- | --- |
+| `input`, `output`, `cacheRead`, `cacheWrite`, `cost` | Session token counts and cost in USD. |
+| `contextTokens`, `contextWindow`, `contextPercent` | Current context size, capacity, and percentage. Unknown values are `null`. |
+| `fastModeAvailable`, `fastMode` | Whether the current model supports Fast Mode and whether it is active. Both are false on unsupported models, even if the saved preference is on. |
+| `routedModel` | The latest route of a virtual model as `{ id, thinkingLevel }`, or `null`. The level can be `null`. |
+| `subscription`, `autoCompact` | Whether the provider uses a subscription and whether automatic compaction is on. |
+| `cacheHitRate` | Percentage of prompt tokens read from cache for the latest assistant response, or `null`. |
+
+Subscribe to `thinking_level_select` and read `ctx.thinkingLevel` to follow thinking changes without waiting for a turn.
 
 #### Compaction
 

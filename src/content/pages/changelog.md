@@ -3,6 +3,15 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.9
+
+Released December 24, 2026.
+
+### Added
+
+- **coding-agent:** expose live footer data ([6540ba1](https://github.com/yannelli/pi-rust/commit/6540ba1629a7ac8ffaff21a7931bbe476c8181e6))
+- **cli:** Support upstream version reporting ([c487be9](https://github.com/yannelli/pi-rust/commit/c487be949299add3c0750f7c3ef8cbcc259ac8eb))
+
 ## 0.13.8
 
 Released December 23, 2026.
