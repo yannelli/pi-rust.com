@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.16
+
+Released December 25, 2026.
+
+### Changed
+
+- **quickjs:** count yield* placeholders per statement depth ([92acc5c](https://github.com/yannelli/pi-rust/commit/92acc5c4ebda5b56907d2fb8373f4e5c157d2932))
+
 ## 0.13.15
 
 Released December 24, 2026.
