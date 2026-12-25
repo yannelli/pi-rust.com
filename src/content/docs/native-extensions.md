@@ -4,7 +4,7 @@ description: "Created 2026-10-29. Last updated 2026-12-24. A native extension is
 group: "Extensions"
 order: 41
 source: "docs/extensions/native-protocol.md"
-ref: "v0.13.14"
+ref: "v0.13.15"
 lead: false
 ---
 

@@ -3,6 +3,23 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.15
+
+Released December 24, 2026.
+
+### Added
+
+- **quickjs:** name iteration errors like V8 ([bf7ba21](https://github.com/yannelli/pi-rust/commit/bf7ba218cd241ffe45180c9299974c5d7568444a))
+
+### Changed
+
+- **quickjs:** keep each class's last arena ([e4a6e40](https://github.com/yannelli/pi-rust/commit/e4a6e40dbf1e9963885d601a9e6fa68516847d85))
+- **quickjs:** allocate call-site state lazily ([bdbb05f](https://github.com/yannelli/pi-rust/commit/bdbb05fca6e855feafa0cfd387706985f009ca7d))
+
+### Fixed
+
+- **acp:** keep pi's auto-approve label unique ([6a2e81c](https://github.com/yannelli/pi-rust/commit/6a2e81c462c5c66f95977452a9aac8fa89349856))
+
 ## 0.13.14
 
 Released December 24, 2026.
