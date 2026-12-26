@@ -4,7 +4,7 @@ description: "The custom status line is the marketplace:statusline extension. Ea
 group: "Use pi"
 order: 14
 source: "crates/pi-coding-agent/docs/status-line.md"
-ref: "v0.13.23"
+ref: "v0.13.24"
 lead: false
 ---
 
