@@ -4,7 +4,7 @@ description: "pi --mode acp runs pi as an Agent Client Protocol (ACP) server ove
 group: "Editors and tools"
 order: 31
 source: "crates/pi-coding-agent/docs/acp.md"
-ref: "v0.13.19"
+ref: "v0.13.20"
 lead: false
 ---
 
@@ -27,7 +27,7 @@ Add this to the Zed `settings.json`:
 
 ## Version reporting
 
-Some clients check `pi --version` before launching the agent. Set `PI_REPORT_UPSTREAM_VERSION=1` in the client's launch environment to report the upstream pi version from [`syncedVersion`](https://github.com/yannelli/pi-rust/blob/v0.13.19/docs/parity/upstream.json) in both the probe and the ACP process. This affects `--version`, `-v`, the `initialize` response's `agentInfo.version`, and the session startup message.
+Some clients check `pi --version` before launching the agent. Set `PI_REPORT_UPSTREAM_VERSION=1` in the client's launch environment to report the upstream pi version from [`syncedVersion`](https://github.com/yannelli/pi-rust/blob/v0.13.20/docs/parity/upstream.json) in both the probe and the ACP process. This affects `--version`, `-v`, the `initialize` response's `agentInfo.version`, and the session startup message.
 
 For Paseo's Pi provider, add this entry to `agents.providers.pi.env` in `~/.paseo/config.json`. For a custom ACP provider or Zed, add it to that provider's `env` instead:
 
