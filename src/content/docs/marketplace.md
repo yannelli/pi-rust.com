@@ -4,7 +4,7 @@ description: "The marketplace contains native Rust extensions for pi-rust. Each 
 group: "Extensions"
 order: 40
 source: "crates/pi-coding-agent/docs/marketplace.md"
-ref: "v0.13.26"
+ref: "v0.13.27"
 lead: false
 ---
 
@@ -21,6 +21,8 @@ pi extensions info todo
 Search checks names, descriptions, and tags. Results show the release tag of each installed extension.
 
 In interactive mode, `/extensions` shows the installed extensions and the marketplace. You can search, install, update, remove, enable, and disable extensions there. The [/extensions](/docs/commands/#extensions) section gives the keys.
+
+The Installed tab shows **Native port** for a running npm extension when the signed marketplace index lists its exact installed version under `npmParity` and a compatible binary is available. Pi doesn't suggest partial ports or ports you already installed. To switch, disable the npm package, install the suggested extension from Marketplace, and reload. Pi never switches automatically.
 
 ## Install an extension
 
