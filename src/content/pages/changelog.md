@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.25
+
+Released December 26, 2026.
+
+### Fixed
+
+- **pi-js:** release closed tcp listeners ([331f4ab](https://github.com/yannelli/pi-rust/commit/331f4abff93720e9b3a98c5cfc0a49f21aa69dbe))
+
 ## 0.13.24
 
 Released December 26, 2026.
