@@ -4,7 +4,7 @@ description: "The marketplace contains native Rust extensions for pi-rust. Each 
 group: "Extensions"
 order: 40
 source: "crates/pi-coding-agent/docs/marketplace.md"
-ref: "v0.13.18"
+ref: "v0.13.19"
 lead: false
 ---
 
@@ -68,7 +68,7 @@ The default agent directory is `~/.pi/agent`. Set `PI_CODING_AGENT_DIR` to use a
 
 | Path under the agent directory | Contents |
 | --- | --- |
-| `marketplace/packages/<name>/package.json` | The generated manifest, with a `pi.native` command and arguments |
+| `marketplace/packages/<name>/package.json` | The generated manifest, with a `pi.native` command and arguments, and the [shell commands](/docs/cli/#commands-from-extensions) of the extension |
 | `marketplace/bin/<tag>/<target>/` | Binaries shared by extensions from the same release |
 
 The default index comes from releases of `yannelli/pi-rust-extensions` on GitHub.
