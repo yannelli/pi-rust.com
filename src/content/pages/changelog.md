@@ -3,6 +3,15 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.31
+
+Released December 27, 2026.
+
+### Fixed
+
+- **acp:** Defer fresh agent sessions ([1ac6503](https://github.com/yannelli/pi-rust/commit/1ac650329e6eecddec759a8f32e010cfe6a89101))
+- **acp:** Cache thinking levels per model ([f17213b](https://github.com/yannelli/pi-rust/commit/f17213b73e66cc9b8a76bcb224ec4bcb7ba41093))
+
 ## 0.13.30
 
 Released December 27, 2026.
