@@ -3,6 +3,19 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.32
+
+Released December 27, 2026.
+
+### Added
+
+- **pi-js:** support cli module input ([78cf264](https://github.com/yannelli/pi-rust/commit/78cf264f5bca57268c29c4cfc8d144bec4e80508))
+
+### Fixed
+
+- **durable:** Preserve due sleep timers ([fe344a7](https://github.com/yannelli/pi-rust/commit/fe344a796c7bcd1e6e12f6e9f746c700d349fa24))
+- **pi-js:** preserve CLI input across preloads ([95a1b92](https://github.com/yannelli/pi-rust/commit/95a1b92c8a3d71d76adfb05f660d771d93d26169))
+
 ## 0.13.31
 
 Released December 27, 2026.
