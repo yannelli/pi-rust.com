@@ -3,6 +3,20 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.35
+
+Released December 27, 2026.
+
+### Added
+
+- **pi-js:** port readline terminal editing ([a301140](https://github.com/yannelli/pi-rust/commit/a3011405cc977dcb81b43c4503de1b9037111db0))
+
+### Fixed
+
+- **coding-agent:** support pi-open-tui components ([d106c61](https://github.com/yannelli/pi-rust/commit/d106c61030ef1e3693a238477e0f7000f4555e60))
+- **interactive:** install startup keybindings before extensions ([7ee0eaa](https://github.com/yannelli/pi-rust/commit/7ee0eaaaf8180ab6dc65a0e2f8d50bc0d3cabcfa))
+- **interactive:** accept edits during startup ([7c3ed3e](https://github.com/yannelli/pi-rust/commit/7c3ed3e7a49fddd940e63a6796aeaf4f60f79c4b))
+
 ## 0.13.34
 
 Released December 27, 2026.
