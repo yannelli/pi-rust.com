@@ -3,6 +3,22 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.34
+
+Released December 27, 2026.
+
+### Fixed
+
+- **mcp:** refuse plain http for client registration ([6b30fc2](https://github.com/yannelli/pi-rust/commit/6b30fc23ab36e9537564ecaea845b468c8c8a5c4))
+
+## 0.13.33
+
+Released December 27, 2026.
+
+### Added
+
+- **extensions:** add pre-import extension loaders (#585) ([30fab9a](https://github.com/yannelli/pi-rust/commit/30fab9a69fdda389f4f1eedb1bcc9a15689fc940))
+
 ## 0.13.32
 
 Released December 27, 2026.
