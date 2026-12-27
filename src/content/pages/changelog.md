@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.30
+
+Released December 27, 2026.
+
+### Fixed
+
+- **acp:** keep cancelled turn edits for undo ([a0daa6e](https://github.com/yannelli/pi-rust/commit/a0daa6ec46d65b769637d5207298bda6847218eb))
+
 ## 0.13.29
 
 Released December 26, 2026.
