@@ -3,6 +3,15 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.36
+
+Released December 27, 2026.
+
+### Fixed
+
+- **mcp:** saturate oauth token expiry ([bbefd28](https://github.com/yannelli/pi-rust/commit/bbefd28123f19f706662be9f41ce13b28a9c3aec))
+- **acp:** separate leading prompt blocks ([d956636](https://github.com/yannelli/pi-rust/commit/d9566368b2856fd6ae4993adb979d8917e3477f5))
+
 ## 0.13.35
 
 Released December 27, 2026.
