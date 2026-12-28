@@ -4,7 +4,7 @@
   "version": "0.13.38",
   "publishedAt": "2026-12-28T01:37:06Z",
   "releaseUrl": "https://github.com/yannelli/pi-rust/releases/tag/v0.13.38",
-  "stars": 112,
+  "stars": 114,
   "license": "MIT",
   "assets": [
     {
@@ -1090,6 +1090,6 @@
     "crates/pi-coding-agent/docs/rpc.md": "v0.13.38",
     "crates/pi-coding-agent/docs/marketplace.md": "v0.13.38",
     "docs/extensions/native-protocol.md": "v0.13.38",
-    "README.md": "v0.13.38"
+    "README.md": "main"
   }
 }
