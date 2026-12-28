@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.40
+
+Released December 28, 2026.
+
+### Fixed
+
+- **agent-session:** run /mcp before the prompt preflight guard ([e76a987](https://github.com/yannelli/pi-rust/commit/e76a9873fcf3a6b8115b88352d77c4d7b03f832d))
+
 ## 0.13.39
 
 Released December 28, 2026.

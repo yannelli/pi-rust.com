@@ -4,7 +4,7 @@ description: "Created: 2026-10-30. Last updated: 2026-12-26. pi can run an exter
 group: "Editors and tools"
 order: 32
 source: "crates/pi-coding-agent/docs/acp-providers.md"
-ref: "v0.13.39"
+ref: "v0.13.40"
 lead: false
 ---
 
