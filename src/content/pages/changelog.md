@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.38
+
+Released December 27, 2026.
+
+### Fixed
+
+- **mcp:** cap oauth response bodies ([1bed9a4](https://github.com/yannelli/pi-rust/commit/1bed9a432c1b3127ce38cc3adf1195eaf6d60fdc))
+
 ## 0.13.37
 
 Released December 27, 2026.
