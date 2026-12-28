@@ -22,7 +22,7 @@ const docs = defineCollection({
 /** The benchmark report and the changelog, also written by scripts/sync.mjs. */
 const pages = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/pages' }),
-  schema: z.object({ title: z.string(), source: z.string() }),
+  schema: z.object({ title: z.string(), source: z.string(), ref: z.string().optional() }),
 });
 
 export const collections = { docs, pages };

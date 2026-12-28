@@ -40,7 +40,7 @@ export const GET: APIRoute = async () => {
     '',
     '## Optional',
     '',
-    `- [Benchmarks](${SITE_URL}/benchmarks/): memory of 20 concurrent sessions against Node pi and Codex CLI, with method and limits`,
+    `- [Benchmarks](${SITE_URL}/benchmarks/): memory, CPU, and startup of concurrent sessions against Node pi, with and without extensions, with method and limits`,
     `- [Changelog](${SITE_URL}/changelog/): every release, newest first`,
     '',
   ];

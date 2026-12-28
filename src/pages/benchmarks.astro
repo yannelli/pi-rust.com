@@ -7,14 +7,17 @@ import upstream from '../data/upstream.json';
 
 const page = (await getEntry('pages', 'benchmarks'))!;
 const { Content, headings } = await render(page);
-const [rust, node, codex] = upstream.benchmark.harnesses;
+const { sessions, harnesses, extensions } = upstream.benchmark;
+const [rust, node] = harnesses;
 const mib = (value: number) => Math.round(value).toLocaleString('en-US');
+const most = extensions.tiers.at(-1)!.label;
 
-const description = `In one run of 20 concurrent sessions on a 16 GB Mac, pi-rust peaked at ${mib(rust.peakMiB)} MiB in total, against ${mib(node.peakMiB)} MiB for Node pi and ${mib(codex.peakMiB)} MiB for Codex CLI.`;
+const title = `Memory with ${sessions} concurrent sessions`;
+const description = `With ${sessions} concurrent sessions and no extensions, pi-rust peaked at ${mib(rust.peakMiB)} MiB in total and Node pi at ${mib(node.peakMiB)} MiB. The report also loads up to ${most} npm extension packages.`;
 ---
 
-<Docs title="Memory with 20 concurrent sessions" description={description} group="Benchmarks" source={page.data.source} headings={headings} image="/og/benchmarks.png">
-  <div slot="before" class="bench-top"><BenchmarkChart /></div>
+<Docs title={title} description={description} group="Benchmarks" source={page.data.source} sourceRef={page.data.ref} headings={headings} image="/og/benchmarks.png">
+  <div slot="before" class="bench-top"><BenchmarkChart extensions /></div>
   <Markdown entry={page}><Content /></Markdown>
 </Docs>
 

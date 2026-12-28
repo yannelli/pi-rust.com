@@ -11,8 +11,8 @@ import { AUTHOR, PARITY_REPORT_URL, RELEASE, REPO_URL, SUMMARY, UPSTREAM_PI_URL,
 
 const description = SUMMARY;
 
-const harnesses = upstream.benchmark.harnesses;
-const [rust, node, codex] = harnesses;
+const { sessions, harnesses } = upstream.benchmark;
+const [rust, node] = harnesses;
 const mib = (value: number) => Math.round(value).toLocaleString('en-US');
 
 const QUICK_START = `pi                                  # talk to pi in this folder
@@ -157,10 +157,10 @@ const PROVIDERS = [
 
   <section class="band page" aria-labelledby="memory-title">
     <div class="band__text">
-      <h2 id="memory-title">Memory with 20 sessions at once</h2>
+      <h2 id="memory-title">Memory with {sessions} sessions at once</h2>
       <p>
-        20 pi-rust sessions running at once on a 16 GB Mac peaked at {mib(rust.peakMiB)} MiB in total. {node.name} used{' '}
-        {mib(node.peakMiB)} MiB and {codex.name} used {mib(codex.peakMiB)} MiB.
+        {sessions} pi-rust sessions running at once peaked at {mib(rust.peakMiB)} MiB in total. {node.name} used{' '}
+        {mib(node.peakMiB)} MiB for the same work.
       </p>
       <p class="band__note"><a href="/benchmarks/">How it was measured</a></p>
     </div>

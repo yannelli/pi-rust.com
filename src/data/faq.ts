@@ -7,7 +7,9 @@ import { PARITY_REPORT_URL } from '../lib/site';
  * so search and answer engines can quote it alone, and stays short. Facts come
  * from the README and docs at the synced release; `links` follow the answer.
  */
-const [rust, node, codex] = upstream.benchmark.harnesses;
+const { sessions, harnesses, extensions } = upstream.benchmark;
+const [rust, node] = harnesses;
+const [, fewest] = extensions.tiers;
 const mib = (value: number) => Math.round(value).toLocaleString('en-US');
 
 export const FAQ: { id: string; question: string; answer: string; links?: { label: string; href: string }[] }[] = [
@@ -96,7 +98,7 @@ export const FAQ: { id: string; question: string; answer: string; links?: { labe
   {
     id: 'memory',
     question: 'How much memory does pi-rust use?',
-    answer: `About ${Math.round(Number(rust.perProcessMiB.split('–')[1]))} MiB per session. With 20 sessions at once on a 16 GB Mac, pi-rust peaked at ${mib(rust.peakMiB)} MiB in total, against ${mib(node.peakMiB)} MiB for Node pi and ${mib(codex.peakMiB)} MiB for Codex CLI.`,
+    answer: `About ${Math.round(rust.perSessionMiB)} MiB per session without extensions. With ${sessions} sessions at once, pi-rust peaked at ${mib(rust.peakMiB)} MiB in total, against ${mib(node.peakMiB)} MiB for Node pi. Extensions add memory in both: with the ${fewest.label} most downloaded extension packages, ${extensions.sessions} sessions peaked at ${mib(fewest.peakMiB[0])} MiB in pi-rust and ${mib(fewest.peakMiB[1])} MiB in Node pi.`,
     links: [{ label: 'How it was measured', href: '/benchmarks/' }],
   },
   {
