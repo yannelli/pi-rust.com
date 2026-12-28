@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.39
+
+Released December 28, 2026.
+
+### Fixed
+
+- **bench:** protect session recording credentials ([6302129](https://github.com/yannelli/pi-rust/commit/63021293bf5b94164744a203fa8e97387e02a1eb))
+
 ## 0.13.38
 
 Released December 27, 2026.
