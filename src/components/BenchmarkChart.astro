@@ -1,26 +1,57 @@
 ---
 import upstream from '../data/upstream.json';
 
-/** Peak summed memory of 20 concurrent sessions, from the benchmark report. pi-rust's bar is the only one in color. */
-const harnesses = upstream.benchmark.harnesses;
+interface Props {
+  /** Also show peak memory by number of extensions. */
+  extensions?: boolean;
+}
+
+/** Peak memory from the benchmark report. pi-rust's bars are the only ones in color. */
+const { extensions = false } = Astro.props;
+const { sessions, harnesses, extensions: withExtensions } = upstream.benchmark;
 const most = Math.max(...harnesses.map((h) => h.peakMiB));
+const mostWithExtensions = Math.max(...withExtensions.tiers.flatMap((tier) => tier.peakMiB));
 const mib = (value: number) => Math.round(value).toLocaleString('en-US');
+const tierName = (label: string) => (label === 'None' ? 'No extensions' : `${label} extensions`);
+/** The harness name without its version, which the first chart already shows. */
+const shortName = (name: string) => name.replace(/ [\d.]+$/, '');
 ---
 
 <figure class="chart">
-  <figcaption>Peak memory of 20 concurrent sessions, summed</figcaption>
+  <figcaption>Peak memory of {sessions} concurrent sessions, no extensions</figcaption>
   <dl>
     {harnesses.map((h, index) => (
       <div class:list={['chart__row', { 'chart__row--ours': index === 0 }]} style={`--w:${(h.peakMiB / most) * 100}%`}>
         <dt>{h.name}</dt>
         <dd>
-          <span class="chart__bar" aria-hidden="true" />
+          <span class="chart__track" aria-hidden="true"><span class="chart__bar" /></span>
           <span class="chart__value">{mib(h.peakMiB)} MiB</span>
         </dd>
       </div>
     ))}
   </dl>
-  <p class="chart__foot">Each pi-rust process peaked at {harnesses[0].perProcessMiB} MiB. Batch time: {harnesses.map((h) => `${h.name} ${h.elapsedSeconds} s`).join(', ')}.</p>
+  {extensions && (
+    <>
+      <p class="chart__caption">Peak memory of {withExtensions.sessions} concurrent sessions, by extensions loaded</p>
+      <dl class="chart__groups">
+        {withExtensions.tiers.map((tier) => (
+          <div class="chart__group">
+            <dt>{tierName(tier.label)}</dt>
+            {tier.peakMiB.map((value, index) => (
+              <dd class:list={['chart__pair', { 'chart__row--ours': index === 0 }]} style={`--w:${(value / mostWithExtensions) * 100}%`}>
+                <span class="chart__who">{shortName(harnesses[index].name)}</span>
+                <span class="chart__track" aria-hidden="true"><span class="chart__bar" /></span>
+                <span class="chart__value">{mib(value)} MiB</span>
+              </dd>
+            ))}
+          </div>
+        ))}
+      </dl>
+    </>
+  )}
+  <p class="chart__foot">
+    Per session without extensions: {harnesses.map((h) => `${shortName(h.name)} ${mib(h.perSessionMiB)} MiB`).join(', ')}.
+  </p>
 </figure>
 
 <style>
@@ -31,15 +62,26 @@ const mib = (value: number) => Math.round(value).toLocaleString('en-US');
     background: var(--surface);
   }
 
-  figcaption {
+  figcaption,
+  .chart__caption {
     margin-bottom: 22px;
     color: var(--muted);
     font-size: var(--t-13);
   }
 
+  .chart__caption {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline);
+  }
+
   dl {
     display: grid;
     gap: 22px;
+  }
+
+  .chart__groups {
+    gap: 18px;
   }
 
   dt {
@@ -55,11 +97,33 @@ const mib = (value: number) => Math.round(value).toLocaleString('en-US');
     margin-top: 8px;
   }
 
+  .chart__pair {
+    margin-top: 6px;
+  }
+
+  .chart__who {
+    flex: none;
+    width: 4.5rem;
+    color: var(--muted);
+    font-size: var(--t-13);
+  }
+
+  .chart__track {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   .chart__bar {
+    display: block;
     width: var(--w);
+    min-width: 2px;
     height: 14px;
     border-radius: var(--r-pill);
     background: var(--hairline-strong);
+  }
+
+  .chart__pair .chart__bar {
+    height: 10px;
   }
 
   .chart__row--ours .chart__bar {
@@ -68,6 +132,8 @@ const mib = (value: number) => Math.round(value).toLocaleString('en-US');
 
   .chart__value {
     flex: none;
+    min-width: 5.5rem;
+    text-align: right;
     color: var(--graphite);
     font-size: var(--t-14);
     font-variant-numeric: tabular-nums;

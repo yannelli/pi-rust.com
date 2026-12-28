@@ -23,6 +23,27 @@ test('home renders the hero, install line, and software schema without errors', 
   expect(errors).toEqual([]);
 });
 
+test('benchmark charts match the report tables', async ({ page }) => {
+  await page.goto('/benchmarks/');
+  const tables = page.locator('.prose table');
+  const totals = tables.first().getByRole('row', { name: /Peak memory of all sessions/ });
+  const peaks = (await totals.getByRole('cell').allTextContents()).slice(1);
+  expect(peaks).toHaveLength(2);
+  await expect(page.locator('.chart__row dt')).toHaveText((await tables.first().locator('th').allTextContents()).slice(1));
+  await expect(page.locator('.chart__row .chart__value')).toHaveText(peaks.map((value) => `${value} MiB`));
+
+  const tiers = tables.nth(1).locator('tbody tr');
+  const groups = page.locator('.chart__group');
+  const count = await tiers.count();
+  expect(count).toBeGreaterThan(1);
+  await expect(groups).toHaveCount(count);
+  for (let i = 0; i < count; i++) {
+    const [label, ...values] = await tiers.nth(i).locator('td').allTextContents();
+    await expect(groups.nth(i).locator('dt')).toHaveText(`${label === 'None' ? 'No' : label} extensions`);
+    await expect(groups.nth(i).locator('.chart__value')).toHaveText(values.map((value) => `${value} MiB`));
+  }
+});
+
 test('every page credits and links ryanyannelli.com', async ({ page }) => {
   for (const path of ['/', '/docs/cli/', '/install/', '/faq/']) {
     await page.goto(path);

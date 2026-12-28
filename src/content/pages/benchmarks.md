@@ -1,131 +1,206 @@
 ---
-title: "Memory with 20 concurrent sessions"
-source: "docs/benchmarks/concurrent-sessions/README.md"
+title: "Memory with 100 concurrent sessions"
+source: "docs/benchmarks/README.md"
+ref: "v0.13.39"
 ---
 
-This report is an exploratory comparison of 20 concurrent, non-interactive sessions on one Apple Silicon Mac. Each result comes from one run. The report is not a controlled performance benchmark, and it makes no claim about all workloads.
+With 100 concurrent sessions and no extensions, pi-rust used about a fifth of Node pi's peak memory: 1,716 MiB versus 8,683 MiB.
 
-## Results
+Both ran the same four short coding tasks in print mode. A local provider replayed recorded model replies at their original pace. All 6,300 sessions passed the [replay checks](#replay-checks).
 
-| Measurement | Pi Rust 0.1.9 | Node Pi 0.73.1 | Codex CLI 0.162.1 |
-| --- | ---: | ---: | ---: |
-| Peak summed RSS (MiB) | 679.88 | 3,431.39 | 3,275.38 |
-| Individual main-process peak RSS range (MiB) | 33.52–35.66 | 165.81–181.53 | 162.19–195.91 |
-| Mean sampled summed RSS while all 20 sessions were active (MiB) | 581.83 | 2,950.17 | 2,285.51 |
-| Batch elapsed time (seconds) | 13.12 | 17.94 | 15.10 |
-| Concurrent sessions at the summed RSS peak | 20 | 20 | 19 |
-| Exit code 0 | 20/20 | 20/20 | 20/20 |
+The main suite ran each configuration three times. Tables show the median and, in parentheses, the range. Pass counts cover all three rounds.
 
-In these runs, the peak summed RSS of Pi Rust was 80.2% lower than Node Pi (a 5.05× ratio). It was 79.2% lower than Codex CLI (a 4.82× ratio). Pi Rust and Codex CLI both use Rust, so their comparison does not isolate the effects of the programming language.
+## Peak memory of 100 concurrent sessions
 
-## Environment and workload
+| Measurement | Pi Rust 0.13.38 | Node Pi 1.12.0 |
+| --- | ---: | ---: |
+| Peak memory of all sessions (MiB) | 1,716 | 8,683 |
+| Peak memory per session (MiB) | 25.5 | 102.9 |
+| Peak RSS of the harness process (MiB) | 37.4 | 148.4 |
+| Peak summed PSS (MiB) | 1,552 | 8,476 |
+| Peak summed RSS (MiB) | 4,163 | 13,756 |
+| CPU time per session (s) | 0.177 | 0.677 |
+| Time to first request (s) | 0.269 | 2.428 |
+| Batch elapsed time (s) | 23.7 | 26.3 |
+| Valid sessions | 300/300 | 300/300 |
 
-- macOS 27.2 (build 26B5101f), arm64, hardware identifier `Mac17,4`, 16 GiB RAM.
-- Node.js v24.18.0. The Node Pi package `@mariozechner/pi-coding-agent@0.73.1` was installed in a temporary directory. The installation did not replace the Rust executable.
-- Each harness launched 20 new processes. Each process used `gpt-6-luna` with low reasoning effort. Pi used the provider `openai-codex`. Codex reported the provider `openai`.
-- The working directory contained an extracted Pi Rust release bundle, its archive, and `SHA256SUMS`. It contained no source checkout.
-- The runs were sequential: Pi Rust, Codex CLI, then Node Pi. They used real provider requests and were not repeated.
-- The Pi runs disabled extensions, skills, prompt templates, and context-file discovery. Pi Rust also disabled MCP explicitly. The built-in CLI options that Node Pi lists did not include an MCP flag.
-- Pi enabled only `read,grep,find,ls`. Codex used a read-only sandbox, no approvals, and no shared daemon.
-- Pi saved its sessions. Codex used its default session persistence. The runs did not use terminal rendering.
+Without extensions, the median time to first request was 2.16 seconds shorter for pi-rust. Both harnesses spent most of the run waiting for recorded replies.
 
-All sessions received this prompt:
+The [batch peak](#measurement) measures all sessions at once. Individual sessions peak at different times, so adding their peaks overstates the memory needed.
 
-```text
-Exploration-only concurrency test. Inspect the current directory and at most two small documentation files. Only read-only tools; no modifications, credentials, processes, or other agents. Give a brief report and stop.
-```
+## Peak memory of 20 sessions with extensions
 
-## Measurement method
+| Extensions | Pi Rust 0.13.38 | Node Pi 1.12.0 |
+| --- | ---: | ---: |
+| None | 383 | 1,762 |
+| 2 | 4,593 | 7,780 |
+| 6 | 5,483 | 15,861 |
+| 24 | 8,512 | 21,903 |
+| 56 | 13,633 | 28,249 |
 
-A Python supervisor launched each batch with `subprocess.Popen`. It sent the output of each process to a separate log file. The timer started before the launch loop. The supervisor started to sample after it launched all 20 processes. Thus the samples do not include startup peaks before that time.
+The values above are batch peaks in MiB. Node pi used 4.6 times as much memory as pi-rust without extensions and 1.7 times as much with `pi-mcp-adapter` and `billion-context`.
 
-The supervisor read the process RSS with `ps`. Then it slept 250 ms between samples. The 250 ms interval is nominal, because the collection of the process table and other supervisor work add time. The JSON files keep the exact elapsed timestamp of each sample.
+### CPU and timing
 
-- Pi Rust: `ps -axo pid=,rss=,%cpu=`. The supervisor summed the RSS of the 20 launched process IDs.
-- Node Pi and Codex: `ps -axo pid=,ppid=,rss=,%cpu=`. The supervisor summed the RSS of the launched processes and their descendants. It found the descendants recursively in the process table.
-- RSS values from macOS `ps` are in KiB. The reported MiB values are the KiB values divided by 1,024.
-- The reported peak of each process is its maximum observed RSS. It is not the lifetime high-water mark that the OS records. The individual peaks can occur at different times.
-- The mean in the table is the arithmetic mean of the samples with all 20 sessions active. It is not weighted by time.
-- Each batch ended when all launched processes exited. All exit codes were zero. No timeout occurred.
+The turn gap is the time between the end of a reply and the next request, including tool execution.
 
-## Launch configurations
+| Extensions | Harness | Peak, all sessions (MiB) | Peak per session (MiB) | CPU per session (s) | First request (s) | Turn gap (s) | Valid |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| None | Pi Rust 0.13.38 | 383 (372–385) | 26 | 0.17 | 0.07 (0.06–0.07) | 0.035 (0.035–0.036) | 60/60 |
+| None | Node Pi 1.12.0 | 1,762 (1,735–1,768) | 105 (103–105) | 0.64 (0.63–0.65) | 0.47 (0.45–0.52) | 0.048 (0.048–0.049) | 60/60 |
+| 2 | Pi Rust 0.13.38 | 4,593 (4,551–4,610) | 247 (246–252) | 1.28 (1.27–1.29) | 1.69 (1.68–1.83) | 0.038 | 60/60 |
+| 2 | Node Pi 1.12.0 | 7,780 (7,728–7,871) | 389 (388–397) | 3.54 (3.51–3.60) | 4.35 (4.29–4.50) | 0.065 (0.063–0.065) | 60/60 |
+| 6 | Pi Rust 0.13.38 | 5,483 (5,455–5,589) | 288 (286–288) | 2.15 (2.14–2.18) | 2.52 (2.52–2.56) | 0.052 (0.051–0.054) | 60/60 |
+| 6 | Node Pi 1.12.0 | 15,861 (15,608–15,957) | 820 (817–826) | 8.85 (8.75–8.85) | 9.81 (9.80–9.86) | 0.129 (0.129–0.132) | 60/60 |
+| 24 | Pi Rust 0.13.38 | 8,512 (8,509–8,554) | 438 (437–442) | 3.90 (3.90–3.97) | 4.76 (4.66–4.87) | 0.063 (0.062–0.063) | 60/60 |
+| 24 | Node Pi 1.12.0 | 21,903 (21,698–22,827) | 1,012 (1,006–1,012) | 19.63 (19.60–19.74) | 26.09 (25.15–26.24) | 0.145 (0.145–0.147) | 60/60 |
+| 56 | Pi Rust 0.13.38 | 13,633 (13,618–13,646) | 702 (701–703) | 7.59 (7.58–7.61) | 10.10 (10.01–10.26) | 0.117 (0.115–0.121) | 60/60 |
+| 56 | Node Pi 1.12.0 | 28,249 (27,795–28,286) | 1,429 (1,413–1,435) | 35.97 (35.80–36.04) | 50.62 (50.17–50.64) | 0.300 (0.290–0.324) | 60/60 |
 
-These are the common launch arguments for each session. They do not include the supervisor redirection or the repeated prompt. The supervisor created a separate session path for each Pi process.
+## Scaling to 400 sessions
 
-Pi Rust:
+The 50 GiB batch limit capped how many sessions both harnesses could run at each [extension tier](#extensions).
+
+| Extensions | Sessions | Pi Rust (MiB) | Node Pi (MiB) | Node Pi ÷ Pi Rust | Pi Rust first request (s) | Node Pi first request (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| None | 20 | 383 (372–385) | 1,762 (1,735–1,768) | 4.6× | 0.07 | 0.47 |
+| None | 50 | 872 (869–881) | 4,336 (4,335–4,343) | 5.0× | 0.14 | 1.20 |
+| None | 100 | 1,716 (1,694–1,718) | 8,683 (8,669–8,685) | 5.1× | 0.27 | 2.43 |
+| None | 200 | 3,305 (3,277–3,372) | 17,289 (17,243–17,299) | 5.2× | 0.48 | 5.20 |
+| None | 400 | 6,567 (6,560–6,585) | 30,708 (30,423–31,369) | 4.7× | 0.93 | 10.76 |
+| 2 | 20 | 4,593 (4,551–4,610) | 7,780 (7,728–7,871) | 1.7× | 1.69 | 4.35 |
+| 2 | 50 | 10,094 (9,938–10,211) | 19,593 (19,554–19,935) | 1.9× | 4.33 | 11.61 |
+| 2 | 100 | 17,529 (17,417–17,852) | 37,327 (36,887–37,431) | 2.1× | 8.83 | 24.46 |
+| 6 | 20 | 5,483 (5,455–5,589) | 15,861 (15,608–15,957) | 2.9× | 2.52 | 9.81 |
+| 6 | 50 | 12,188 (12,137–12,202) | 37,548 (37,546–38,356) | 3.1× | 6.66 | 27.14 |
+| 24 | 20 | 8,512 (8,509–8,554) | 21,903 (21,698–22,827) | 2.6× | 4.76 | 26.09 |
+| 56 | 20 | 13,633 (13,618–13,646) | 28,249 (27,795–28,286) | 2.1× | 10.10 | 50.62 |
+
+Without extensions, peak memory grew roughly in proportion to the session count up to 200 sessions. At 400 sessions, the longest time from launch to first request was 1.48 s for pi-rust and 16.11 s for Node pi.
+
+## Single-session startup
+
+Each configuration ran `fix-test` 20 times with no replay delay. All 200 runs passed. Startup ends when the provider receives the first request. CPU and memory cover the whole session, including tools.
+
+| Extensions | Pi Rust first request (s) | Node Pi first request (s) | Pi Rust CPU (s) | Node Pi CPU (s) | Pi Rust peak (MiB) | Node Pi peak (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| None | 0.025 (0.021–0.032) | 0.259 (0.255–0.268) | 0.118 | 0.520 | 27 | 113 |
+| 2 | 0.581 (0.573–0.661) | 1.881 (1.851–1.917) | 1.147 | 3.071 | 290 | 440 |
+| 6 | 0.961 (0.947–0.993) | 4.218 (4.164–4.337) | 1.849 | 6.639 | 362 | 709 |
+| 24 | 1.404 (1.389–1.463) | 11.346 (11.149–12.442) | 3.296 | 16.037 | 454 | 995 |
+| 56 | 3.290 (3.259–3.397) | 22.872 (22.510–23.311) | 6.540 | 31.636 | 726 | 1,697 |
+
+The slowest starts for pi-rust with 2 extensions and Node pi with 24 coincided with other work using 7.5 to 9 CPU cores.
+
+## Workload
+
+Each [task](https://github.com/yannelli/pi-rust/tree/v0.13.39/scripts/session-bench/tasks/) has a Python project, a prompt and a check script. Batches cycle through the tasks in order, so a batch of 100 runs each task 25 times.
+
+| Task | Prompt | Requests | Tool calls | Recorded length (s) |
+| --- | --- | ---: | ---: | ---: |
+| `fix-test` | Fix the library code behind two failing tests. | 4 | 4 | 10.0 |
+| `explore` | Find the rate limit check, config key and default without editing files. | 3 | 9 | 10.4 |
+| `feature` | Add JSON output to a CLI command and test it. | 4 | 3 | 12.9 |
+| `refactor` | Rename a function and add a keyword argument without changing caller behavior. | 4 | 3 | 23.6 |
+
+### Replay checks
+
+The [local provider](https://github.com/yannelli/pi-rust/blob/v0.13.39/scripts/session-bench/provider.py) replays [sessions](https://github.com/yannelli/pi-rust/tree/v0.13.39/scripts/session-bench/traces/) recorded with Node pi 1.12.0 and Claude Sonnet 5.6 (`--thinking high`) over the Anthropic Messages API.
+
+For a session to pass:
+
+- The process must exit with code 0 and pass the project's check script.
+- All requests must succeed. The request count, tool call IDs, result IDs and error flags must match the recording. The provider ignores result text because it can contain variable output such as test timings.
+- Standard output must include the first 200 characters of the recorded final answer.
+
+## Measurement
+
+| Metric | Source |
+| --- | --- |
+| Batch peak | The batch cgroup's `memory.peak`, including kernel memory and cached files written during the run. |
+| Session peak | Each session's `memory.peak`, including the harness, sandbox and tools. |
+| Harness peak RSS | `VmHWM` from `/proc/<pid>/status` for `pi` or `node`. RSS includes shared pages that the kernel may charge to a different cgroup. |
+| Summed PSS and RSS | Highest batch totals from `/proc/<pid>/smaps_rollup`. PSS divides shared pages among processes. RSS counts them once per process. |
+| CPU time | `usage_usec` from the session cgroup's `cpu.stat`, including tools. |
+| First request | Time from process launch until the provider receives the request, including any wait for a CPU. |
+| Batch elapsed time | Time from the first launch to the last exit. |
+
+The kernel tracks cgroup peaks continuously. The runner samples RSS and PSS every 250 ms. Per-session figures use the median within each batch.
+
+## Extensions
+
+On December 28, 2026, `scripts/compare-npm-extensions.mjs --top 70` ranked npm packages with the `pi-package` keyword and a `pi.extensions` entry by downloads. Of those 70, 56 passed all four tasks in both harnesses and loaded together. The [tiers](https://github.com/yannelli/pi-rust/blob/v0.13.39/scripts/session-bench/tiers.json) take the first 2, 6, 24 or 56 of those packages in rank order.
+
+| Excluded packages | Reason |
+| --- | --- |
+| `pi-deltabox`, `pi-lens`, `@gotgenes/pi-permission-system`, `holyagent`, `@cratis/pi` | Changed tool results in both harnesses. |
+| `pi-memory`, `@czottmann/pi-automode` | Made extra model requests in both harnesses. |
+| `@onkernel/browser-loop`, `@amaster.ai/pi-video-gen` | Require the native `sharp` module, which QuickJS can't load. |
+| `context-mode` | Blocked bash calls with `NODE_TOO_OLD` because QuickJS reports Node v22.12.0. |
+| `@quintinshaw/pi-dynamic-workflows` | Produced no output in pi-rust print mode. |
+| `gentle-pi` | Failed to load `pi-pretty.ts` in pi-rust and changed tool results in Node pi. |
+| `@gotgenes/pi-subagents` | Duplicated tool names from `pi-subagents` and `@tintinweb/pi-subagents`. Node pi rejected the combination; pi-rust accepted it. |
+| `pi-kiro-api` | Both harnesses require `KIRO_API_KEY` to load it. |
+
+## Environment
+
+- AWS m9g.4xlarge with 16 Arm Neoverse-V3 cores and 64 GB RAM. Ubuntu 24.04.5, Linux 7.0, cgroup v2 and ext4 on NVMe.
+- pi-rust 0.13.38 (`aarch64-unknown-linux-musl`) with QuickJS and Node pi 1.12.0 (`@earendil-works/pi-coding-agent`) with Node.js 24.19.0.
+- CPU 0 ran the provider, CPU 1 ran the supervisor and CPUs 2 to 15 ran sessions. Other work used a median of 1.7 of those 14 cores. The benchmark's CPU weight was 10,000.
+- Each session ran in its own cgroup with swap disabled. Bubblewrap gave it a fresh home and project copy, read-only builds and packages, and loopback-only networking.
+- Both harnesses used `--no-extensions --no-mcp --no-skills --no-prompt-templates --no-themes` and loaded each selected package with `-e`. Extensions ran offline with default settings. Context files and session saving stayed enabled.
+- The runner shuffled configurations each round and warmed the file cache with four unmeasured sessions per harness and tier.
+
+## Run it
+
+Use Linux with cgroup v2, a systemd user manager, bubblewrap, Python 3.12+, Node.js 22+ and `sudo` for the network namespace. On Ubuntu 24.04 and later, if AppArmor blocks user namespaces for bubblewrap, add this profile:
 
 ```sh
-pi --provider openai-codex --model gpt-6-luna --thinking low \
-  --tools read,grep,find,ls --no-mcp --no-extensions --no-skills \
-  --no-prompt-templates --no-context-files \
-  --session "$SESSION_FILE" --name "$SESSION_NAME" -p "$PROMPT"
-```
-
-Node Pi:
-
-```sh
-node "$INSTALL_DIR/node_modules/@mariozechner/pi-coding-agent/dist/cli.js" \
-  --provider openai-codex --model gpt-6-luna --thinking low \
-  --tools read,grep,find,ls --no-extensions --no-skills \
-  --no-prompt-templates --no-context-files \
-  --session "$SESSION_FILE" -p "$PROMPT"
-```
-
-Node Pi used a temporary `PI_CODING_AGENT_DIR`, existing OAuth credentials, and `PI_TELEMETRY=0`. Its bundled catalog did not list Luna, so the temporary `models.json` registered this model:
-
-```json
-{
-  "providers": {
-    "openai-codex": {
-      "baseUrl": "https://chatgpt.com/backend-api",
-      "api": "openai-codex-responses",
-      "models": [{
-        "id": "gpt-6-luna",
-        "name": "GPT-6 Luna",
-        "api": "openai-codex-responses",
-        "reasoning": true,
-        "input": ["text", "image"],
-        "contextWindow": 272000,
-        "maxTokens": 128000,
-        "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0}
-      }]
-    }
-  }
+sudo tee /etc/apparmor.d/bwrap >/dev/null <<'EOF'
+abi <abi/4.0>,
+include <tunables/global>
+profile bwrap /usr/bin/bwrap flags=(unconfined) {
+  userns,
 }
+EOF
+sudo apparmor_parser -r /etc/apparmor.d/bwrap
 ```
 
-The zero costs are placeholders for local accounting. They do not state provider pricing. The temporary copy of the credentials was removed after the run. This report does not include credentials or session content.
-
-Codex CLI:
+From the repository root, install the Arm64 build of pi-rust, Node pi and the pinned extensions:
 
 ```sh
-codex --no-daemon -a never exec --ignore-user-config --ignore-rules \
-  --skip-git-repo-check --sandbox read-only --model gpt-6-luna \
-  -c 'model_reasoning_effort="low"' --color never "$PROMPT"
+root=${SESSION_BENCH_ROOT:-$HOME/bench/session-bench}
+mkdir -p "$root/dl" "$root/pi-rust"
+gh release download v0.13.38 -R yannelli/pi-rust -D "$root/dl" \
+  -p 'pi-v0.13.38-aarch64-unknown-linux-musl.tar.gz' -p SHA256SUMS
+(cd "$root/dl" && grep aarch64-unknown-linux-musl.tar.gz SHA256SUMS | sha256sum -c -)
+tar -xzf "$root/dl/pi-v0.13.38-aarch64-unknown-linux-musl.tar.gz" -C "$root/pi-rust"
+npm install --prefix "$root/node-pi" --save-exact @earendil-works/pi-coding-agent@1.12.0
+python3 -c 'import json; [print(p["name"] + "@" + p["version"]) for p in json.load(open("scripts/session-bench/tiers.json"))["packages"]]' |
+while read -r spec; do
+  name="${spec%@*}"
+  npm install --prefix "$root/ext/$(printf %s "$name" | tr '/@' '__')" --ignore-scripts --legacy-peer-deps \
+    --no-audit --no-fund --save-exact "$spec" || exit 1
+done
 ```
 
-## Limitations
+Run both suites and generate the tables. Rerunning skips completed batches:
 
-- A sum of RSS values can count shared pages more than once. These values do not measure unique physical memory, macOS memory pressure, or proportional set size.
-- Samples can miss short-lived peaks and child processes. The Pi Rust measurement excluded descendants. The Node Pi and Codex measurements included them. Node Pi had exactly 20 processes at its measured combined peak. Codex had 22.
-- The tool behavior and the completed work were different. Some Node Pi sessions reported that documentation search tools were not available. Those sessions stopped and did not read documentation. The Pi Rust sessions did not all read the same files.
-- At least one Codex session refused to explore. It read the prohibition on processes in the prompt as a prohibition on shell commands. Thus exit code zero does not prove that the sessions completed equivalent tasks.
-- Codex loaded local hooks, although it ignored user config and rules. Its first log reported a SessionEnd hook timeout clamp and a model-catalog refresh timeout. Thus the Codex configuration was not fully isolated.
-- Pi Rust used the existing configuration. Node Pi used a temporary configuration. With discovery features disabled, there are fewer differences. This does not prove that the configurations or the system prompts are identical.
-- API latency, provider behavior, filesystem caches, startup work, and session writes can change the elapsed time. These runs do not prove a speedup in inference or in the work of the harness.
-- This small documentation task does not measure long contexts, large tool outputs, interactive rendering, plugins, or agent sessions that run for a long time.
+```sh
+cd scripts/session-bench
+python3 bench.py suite main --plan 'none:20,50,100,200,400;couple:20,50,100;few:20,50;many:20;all:20' \
+  --rounds 3 --memory-max 50G
+python3 bench.py suite startup --plan 'none:1;couple:1;few:1;many:1;all:1' --rounds 20 --speed 0 --cooldown 0.5
+python3 report.py ../../docs/benchmarks/data/results.json "$root/results/main" "$root/results/startup"
+```
 
-A stronger follow-up test needs these conditions:
+Other commands in `scripts/session-bench/`:
 
-- Identical responses from a local mock provider.
-- A fixed sequence of successful tool calls.
-- The same process-tree accounting for each harness.
-- Repeated runs, with the sampler active before the processes start.
+- `python3 -m unittest -q` runs the tests.
+- `python3 bench.py screen <file>` tests each package separately in both harnesses. List one `name@version` per line in download order.
+- `python3 bench.py record <task>` makes live Anthropic requests using the login in `~/.pi/agent/auth.json`. Replay needs no credentials.
 
-## Data files
+## Data
 
-- [Pi Rust samples](https://github.com/yannelli/pi-rust/blob/v0.13.38/docs/benchmarks/concurrent-sessions/pi-rust.json)
-- [Node Pi samples](https://github.com/yannelli/pi-rust/blob/v0.13.38/docs/benchmarks/concurrent-sessions/pi-node.json)
-- [Codex CLI samples](https://github.com/yannelli/pi-rust/blob/v0.13.38/docs/benchmarks/concurrent-sessions/codex.json)
-
-The files keep the measured timestamps, RSS, CPU values, process IDs, summaries, and exit codes. Machine-local log and session paths were removed. The files do not include model transcripts or credentials. The CPU values are as collected. This report does not use them to claim CPU utilization improvements.
+- [Results](https://github.com/yannelli/pi-rust/blob/v0.13.39/docs/benchmarks/data/results.json): batches keyed by `<suite>/<harness>/<tier>/<sessions>`. Each `sessions_detail` row lists the task, cgroup peak and harness RSS in KiB, then CPU time, time to first request and duration in seconds.
+- [Extension checks](https://github.com/yannelli/pi-rust/blob/v0.13.39/docs/benchmarks/data/screen.json): pass counts, failures, timing, peak memory and stderr for each package. These checks ran without a warm-up, so peaks include the first read of package files.

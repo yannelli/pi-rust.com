@@ -85,11 +85,14 @@ const pageFor = new Map([
   ...FILES.map((f) => [f.path, f.slug === 'install' ? '/install/' : `/docs/${f.slug}/`]),
   ['README.md', '/docs/quick-start/'],
   ['CHANGELOG.md', '/changelog/'],
-  ['docs/benchmarks/concurrent-sessions/README.md', '/benchmarks/'],
+  ['docs/benchmarks/README.md', '/benchmarks/'],
 ]);
 
-/** Rewrites relative Markdown links in a file at `from` (a repository path). */
-function rewriteLinks(markdown, from) {
+/**
+ * Rewrites relative Markdown links in a file at `from` (a repository path). Links to files that are not
+ * synced pages go to GitHub at `ref`, the ref the file was read at.
+ */
+function rewriteLinks(markdown, from, ref = tag) {
   return markdown.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g, (match, bang, text, href) => {
     if (/^(https?:|mailto:|#)/.test(href)) return match;
     const [path, hash] = href.split('#');
@@ -97,7 +100,7 @@ function rewriteLinks(markdown, from) {
     const local = pageFor.get(target);
     const url = local
       ? `${local}${hash ? `#${hash}` : ''}`
-      : `https://github.com/${REPO}/${bang ? 'raw' : target.includes('.') ? 'blob' : 'tree'}/${tag}/${target}${hash ? `#${hash}` : ''}`;
+      : `https://github.com/${REPO}/${bang ? 'raw' : target.includes('.') ? 'blob' : 'tree'}/${ref}/${target}${hash ? `#${hash}` : ''}`;
     return `${bang}[${text}](${url})`;
   });
 }
@@ -197,24 +200,45 @@ const releases = [...changelog.matchAll(/^## \[([^\]]+)\] - (\d{4}-\d{2}-\d{2})\
   ([, version, date, body]) => ({ version, date, body: rewriteLinks(body.trim(), 'CHANGELOG.md') })
 );
 
-// Benchmark: the report body and its results table as numbers.
-const benchmarkPath = 'docs/benchmarks/concurrent-sessions/README.md';
-const benchmarkSource = await raw(benchmarkPath);
-const benchmark = rewriteLinks(benchmarkSource.replace(/^# .+\n+/m, ''), benchmarkPath).trim();
-const tableRows = benchmarkSource
-  .split('\n')
-  .filter((line) => line.startsWith('| ') && !line.startsWith('| ---'))
-  .map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim()));
-const [columns, ...rows] = tableRows;
-const peak = rows.find((row) => row[0].startsWith('Peak summed RSS'));
-const perProcess = rows.find((row) => row[0].startsWith('Individual main-process'));
-const elapsed = rows.find((row) => row[0].startsWith('Batch elapsed'));
+// Benchmark: the report body and its two memory tables as numbers.
+const benchmarkPath = 'docs/benchmarks/README.md';
+refs[benchmarkPath] = await refFor(benchmarkPath);
+const benchmarkSource = await raw(benchmarkPath, refs[benchmarkPath]);
+const benchmark = rewriteLinks(benchmarkSource.replace(/^# .+\n+/m, ''), benchmarkPath, refs[benchmarkPath]).trim();
+
+/** The first table under the `## ` heading that matches `pattern`: the heading's match and the table's rows of cells. */
+function benchmarkTable(pattern) {
+  const lines = benchmarkSource.split('\n');
+  const start = lines.findIndex((line) => pattern.test(line));
+  if (start < 0) throw new Error(`benchmark: no heading matches ${pattern}`);
+  const rows = [];
+  for (const line of lines.slice(start + 1)) {
+    if (line.startsWith('## ')) break;
+    if (line.startsWith('| ---')) continue;
+    if (line.startsWith('| ')) rows.push(line.split('|').slice(1, -1).map((cell) => cell.trim()));
+    else if (rows.length) break;
+  }
+  return { match: lines[start].match(pattern), rows };
+}
+const number = (cell) => Number(cell.replace(/,/g, ''));
+const headline = benchmarkTable(/^## Peak memory of (\d+) concurrent sessions$/);
+const [columns, ...rows] = headline.rows;
+const measurement = (prefix) => {
+  const row = rows.find((cells) => cells[0].startsWith(prefix));
+  if (!row) throw new Error(`benchmark: no "${prefix}" row`);
+  return row;
+};
 const harnesses = columns.slice(1).map((name, index) => ({
   name,
-  peakMiB: Number(peak[index + 1].replace(/,/g, '')),
-  perProcessMiB: perProcess[index + 1],
-  elapsedSeconds: Number(elapsed[index + 1]),
+  peakMiB: number(measurement('Peak memory of all sessions')[index + 1]),
+  perSessionMiB: number(measurement('Peak memory per session')[index + 1]),
+  firstRequestSeconds: number(measurement('Time to first request')[index + 1]),
 }));
+const tiers = benchmarkTable(/^## Peak memory of (\d+) sessions with extensions$/);
+const extensions = {
+  sessions: Number(tiers.match[1]),
+  tiers: tiers.rows.slice(1).map(([label, ...values]) => ({ label, peakMiB: values.map(number) })),
+};
 
 /**
  * The daily parity report (the open issue labeled parity-report): the upstream version,
@@ -263,7 +287,7 @@ await writeFile(
       stars: repo.stargazers_count,
       license: 'MIT',
       assets: release.assets.map((asset) => ({ name: asset.name, size: asset.size, url: asset.browser_download_url })),
-      benchmark: { title: benchmarkSource.match(/^# (.+)$/m)[1], body: benchmark, harnesses },
+      benchmark: { title: benchmarkSource.match(/^# (.+)$/m)[1], body: benchmark, sessions: Number(headline.match[1]), harnesses, extensions },
       parity,
       releases,
       docsRefs: refs,
@@ -279,7 +303,7 @@ await rm(pagesDir, { recursive: true, force: true });
 await mkdir(pagesDir, { recursive: true });
 await writeFile(
   new URL('benchmarks.md', pagesDir),
-  frontmatter({ title: 'Memory with 20 concurrent sessions', source: benchmarkPath }) + `${benchmark}\n`
+  frontmatter({ title: `Memory with ${headline.match[1]} concurrent sessions`, source: benchmarkPath, ref: refs[benchmarkPath] }) + `${benchmark}\n`
 );
 const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 await writeFile(
