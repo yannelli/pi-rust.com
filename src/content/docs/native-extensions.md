@@ -4,7 +4,7 @@ description: "Created 2026-10-29. Last updated 2026-12-26. A native extension is
 group: "Extensions"
 order: 41
 source: "docs/extensions/native-protocol.md"
-ref: "v0.13.36"
+ref: "v0.13.37"
 lead: false
 ---
 
@@ -255,6 +255,8 @@ How each event uses a patch:
 | All other events, including `message_display`, `input`, `turn_end`, `agent_before_settle`, `cache_warming_decision`, `resources_discover`, `user_bash`, `project_trust`, `mcp_elicitation`, `mcp_elicitation_result`, and `session_before_*` | pi reads only `result`; a patch has no effect. |
 
 pi builds no result for `before_agent_start`: a built `systemPrompt` would replace the whole system prompt.
+
+In `before_agent_start`, use `systemPromptOptions.selectedTools` to add instructions only for active tools. For [ACP agents](/docs/acp-agents/#session-settings), the list includes only pi tools the agent can call.
 
 A `session_before_compact` result with `customInstructions` and no `compaction` sets the instructions of pi's summary for that compaction. See [Compaction](#compaction) for the user text pi retains alongside that summary. The text replaces `event.customInstructions` (the text of `/compact <text>`), so add to that text to keep it. When several handlers return a result, pi uses the last one. A result with `customInstructions` and no `compaction` keeps the `compaction` of an earlier result.
 
