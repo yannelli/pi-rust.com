@@ -11,9 +11,7 @@ import { AUTHOR, PARITY_REPORT_URL, RELEASE, REPO_URL, SUMMARY, UPSTREAM_PI_URL,
 
 const description = SUMMARY;
 
-const { sessions, harnesses } = upstream.benchmark;
-const [rust, node] = harnesses;
-const mib = (value: number) => Math.round(value).toLocaleString('en-US');
+const { sessions } = upstream.benchmark;
 
 const QUICK_START = `pi                                  # talk to pi in this folder
 pi -p "Summarize src/main.rs"       # one answer, then exit
@@ -157,12 +155,9 @@ const PROVIDERS = [
 
   <section class="band page" aria-labelledby="memory-title">
     <div class="band__text">
-      <h2 id="memory-title">Memory with {sessions} sessions at once</h2>
-      <p>
-        {sessions} pi-rust sessions running at once peaked at {mib(rust.peakMiB)} MiB in total. {node.name} used{' '}
-        {mib(node.peakMiB)} MiB for the same work.
-      </p>
-      <p class="band__note"><a href="/benchmarks/">How it was measured</a></p>
+      <h2 id="memory-title">Peak memory at {sessions} sessions</h2>
+      <p>pi-rust and Node pi ran the same four coding tasks with the same recorded model replies.</p>
+      <p class="band__note"><a href="/benchmarks/">Compare memory and timing</a></p>
     </div>
     <BenchmarkChart />
   </section>

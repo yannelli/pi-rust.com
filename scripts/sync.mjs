@@ -6,6 +6,7 @@
 // goes to that page here, and any other link goes to the file on GitHub at the tag.
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { posix } from 'node:path';
+import { benchmarkData } from './benchmarks.mjs';
 
 const REPO = 'yannelli/pi-rust';
 const root = new URL('../', import.meta.url);
@@ -206,39 +207,7 @@ refs[benchmarkPath] = await refFor(benchmarkPath);
 const benchmarkSource = await raw(benchmarkPath, refs[benchmarkPath]);
 const benchmark = rewriteLinks(benchmarkSource.replace(/^# .+\n+/m, ''), benchmarkPath, refs[benchmarkPath]).trim();
 
-/** The first table under the `## ` heading that matches `pattern`: the heading's match and the table's rows of cells. */
-function benchmarkTable(pattern) {
-  const lines = benchmarkSource.split('\n');
-  const start = lines.findIndex((line) => pattern.test(line));
-  if (start < 0) throw new Error(`benchmark: no heading matches ${pattern}`);
-  const rows = [];
-  for (const line of lines.slice(start + 1)) {
-    if (line.startsWith('## ')) break;
-    if (line.startsWith('| ---')) continue;
-    if (line.startsWith('| ')) rows.push(line.split('|').slice(1, -1).map((cell) => cell.trim()));
-    else if (rows.length) break;
-  }
-  return { match: lines[start].match(pattern), rows };
-}
-const number = (cell) => Number(cell.replace(/,/g, ''));
-const headline = benchmarkTable(/^## Peak memory of (\d+) concurrent sessions$/);
-const [columns, ...rows] = headline.rows;
-const measurement = (prefix) => {
-  const row = rows.find((cells) => cells[0].startsWith(prefix));
-  if (!row) throw new Error(`benchmark: no "${prefix}" row`);
-  return row;
-};
-const harnesses = columns.slice(1).map((name, index) => ({
-  name,
-  peakMiB: number(measurement('Peak memory of all sessions')[index + 1]),
-  perSessionMiB: number(measurement('Peak memory per session')[index + 1]),
-  firstRequestSeconds: number(measurement('Time to first request')[index + 1]),
-}));
-const tiers = benchmarkTable(/^## Peak memory of (\d+) sessions with extensions$/);
-const extensions = {
-  sessions: Number(tiers.match[1]),
-  tiers: tiers.rows.slice(1).map(([label, ...values]) => ({ label, peakMiB: values.map(number) })),
-};
+const measurements = await benchmarkData(benchmarkSource, raw, refs[benchmarkPath]);
 
 /**
  * The daily parity report (the open issue labeled parity-report): the upstream version,
@@ -287,7 +256,7 @@ await writeFile(
       stars: repo.stargazers_count,
       license: 'MIT',
       assets: release.assets.map((asset) => ({ name: asset.name, size: asset.size, url: asset.browser_download_url })),
-      benchmark: { title: benchmarkSource.match(/^# (.+)$/m)[1], body: benchmark, sessions: Number(headline.match[1]), harnesses, extensions },
+      benchmark: { title: benchmarkSource.match(/^# (.+)$/m)[1], body: benchmark, ...measurements },
       parity,
       releases,
       docsRefs: refs,
@@ -303,7 +272,7 @@ await rm(pagesDir, { recursive: true, force: true });
 await mkdir(pagesDir, { recursive: true });
 await writeFile(
   new URL('benchmarks.md', pagesDir),
-  frontmatter({ title: `Memory with ${headline.match[1]} concurrent sessions`, source: benchmarkPath, ref: refs[benchmarkPath] }) + `${benchmark}\n`
+  frontmatter({ title: 'Session benchmarks', source: benchmarkPath, ref: refs[benchmarkPath] }) + `${benchmark}\n`
 );
 const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 await writeFile(
