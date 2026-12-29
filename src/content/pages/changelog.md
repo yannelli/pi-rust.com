@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.42
+
+Released December 29, 2026.
+
+### Fixed
+
+- **extensions:** report tools and flags two extensions register ([06d7d19](https://github.com/yannelli/pi-rust/commit/06d7d190a2046feaa8988bcaacd899fad62120ef))
+
 ## 0.13.41
 
 Released December 28, 2026.
