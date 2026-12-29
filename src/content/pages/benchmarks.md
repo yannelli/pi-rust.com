@@ -1,7 +1,7 @@
 ---
 title: "Session benchmarks"
 source: "docs/benchmarks/README.md"
-ref: "v0.13.42"
+ref: "v0.13.43"
 ---
 
 With 100 concurrent sessions and no extensions, pi-rust used about a fifth of Node pi's peak memory: 1,716 MiB versus 8,683 MiB.
@@ -94,7 +94,7 @@ The slowest starts for pi-rust with 2 extensions and Node pi with 24 coincided w
 
 ## Workload
 
-Each [task](https://github.com/yannelli/pi-rust/tree/v0.13.42/scripts/session-bench/tasks/) has a Python project, a prompt and a check script. Batches cycle through the tasks in order, so a batch of 100 runs each task 25 times.
+Each [task](https://github.com/yannelli/pi-rust/tree/v0.13.43/scripts/session-bench/tasks/) has a Python project, a prompt and a check script. Batches cycle through the tasks in order, so a batch of 100 runs each task 25 times.
 
 | Task | Prompt | Requests | Tool calls | Recorded length (s) |
 | --- | --- | ---: | ---: | ---: |
@@ -105,7 +105,7 @@ Each [task](https://github.com/yannelli/pi-rust/tree/v0.13.42/scripts/session-be
 
 ### Replay checks
 
-The [local provider](https://github.com/yannelli/pi-rust/blob/v0.13.42/scripts/session-bench/provider.py) replays [sessions](https://github.com/yannelli/pi-rust/tree/v0.13.42/scripts/session-bench/traces/) recorded with Node pi 1.12.0 and Claude Sonnet 5.6 (`--thinking high`) over the Anthropic Messages API.
+The [local provider](https://github.com/yannelli/pi-rust/blob/v0.13.43/scripts/session-bench/provider.py) replays [sessions](https://github.com/yannelli/pi-rust/tree/v0.13.43/scripts/session-bench/traces/) recorded with Node pi 1.12.0 and Claude Sonnet 5.6 (`--thinking high`) over the Anthropic Messages API.
 
 For a session to pass:
 
@@ -129,7 +129,7 @@ The kernel tracks cgroup peaks continuously. The runner samples RSS and PSS ever
 
 ## Extensions
 
-On December 28, 2026, `scripts/compare-npm-extensions.mjs --top 70` ranked npm packages with the `pi-package` keyword and a `pi.extensions` entry by downloads. Of those 70, 56 passed all four tasks in both harnesses and loaded together. The [tiers](https://github.com/yannelli/pi-rust/blob/v0.13.42/scripts/session-bench/tiers.json) take the first 2, 6, 24 or 56 of those packages in rank order.
+On December 28, 2026, `scripts/compare-npm-extensions.mjs --top 70` ranked npm packages with the `pi-package` keyword and a `pi.extensions` entry by downloads. Of those 70, 56 passed all four tasks in both harnesses and loaded together. The [tiers](https://github.com/yannelli/pi-rust/blob/v0.13.43/scripts/session-bench/tiers.json) take the first 2, 6, 24 or 56 of those packages in rank order.
 
 | Excluded packages | Reason |
 | --- | --- |
@@ -202,5 +202,5 @@ Other commands in `scripts/session-bench/`:
 
 ## Data
 
-- [Results](https://github.com/yannelli/pi-rust/blob/v0.13.42/docs/benchmarks/data/results.json): batches keyed by `<suite>/<harness>/<tier>/<sessions>`. Each `sessions_detail` row lists the task, cgroup peak and harness RSS in KiB, then CPU time, time to first request and duration in seconds.
-- [Extension checks](https://github.com/yannelli/pi-rust/blob/v0.13.42/docs/benchmarks/data/screen.json): pass counts, failures, timing, peak memory and stderr for each package. These checks ran without a warm-up, so peaks include the first read of package files.
+- [Results](https://github.com/yannelli/pi-rust/blob/v0.13.43/docs/benchmarks/data/results.json): batches keyed by `<suite>/<harness>/<tier>/<sessions>`. Each `sessions_detail` row lists the task, cgroup peak and harness RSS in KiB, then CPU time, time to first request and duration in seconds.
+- [Extension checks](https://github.com/yannelli/pi-rust/blob/v0.13.43/docs/benchmarks/data/screen.json): pass counts, failures, timing, peak memory and stderr for each package. These checks ran without a warm-up, so peaks include the first read of package files.
