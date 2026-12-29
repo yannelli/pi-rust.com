@@ -3,6 +3,15 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 1.4.1
+
+Released December 29, 2026.
+
+### Fixed
+
+- **release:** enforce upstream patch floor ([93e125e](https://github.com/yannelli/pi-rust/commit/93e125e4aa7a95a799342486e08bb727b0c81d97))
+- **extensions:** recheck trusted extension runtime ([bbcb378](https://github.com/yannelli/pi-rust/commit/bbcb3782484b16d92fe3d457f5bcdceae67b557c))
+
 ## 1.4.0
 
 Released December 29, 2026.

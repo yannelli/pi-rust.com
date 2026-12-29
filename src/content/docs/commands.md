@@ -4,7 +4,7 @@ description: "In interactive mode, type / to see the list of commands. Examples 
 group: "Use pi"
 order: 10
 source: "crates/pi-coding-agent/docs/commands.md"
-ref: "v1.4.0"
+ref: "v1.4.1"
 lead: false
 ---
 
