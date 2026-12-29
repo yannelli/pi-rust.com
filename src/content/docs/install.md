@@ -4,7 +4,7 @@ description: "It downloads the latest release for your platform. It compares the
 group: "Get started"
 order: 2
 source: "crates/pi-coding-agent/docs/install.md"
-ref: "v0.13.48"
+ref: "v1.4.0"
 lead: false
 ---
 

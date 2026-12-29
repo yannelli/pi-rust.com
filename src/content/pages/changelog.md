@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 1.4.0
+
+Released December 29, 2026.
+
+### Added
+
+- **release:** align versions with upstream pi ([097fcde](https://github.com/yannelli/pi-rust/commit/097fcde3b0a85129fba52e440c47dc3c3eca3541))
+
 ## 0.13.48
 
 Released December 29, 2026.
