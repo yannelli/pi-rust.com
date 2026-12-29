@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.46
+
+Released December 29, 2026.
+
+### Fixed
+
+- **chord:** preserve early startup controls ([0e1a92c](https://github.com/yannelli/pi-rust/commit/0e1a92c4d8388cc612bbd597602d34080f1a0d19))
+
 ## 0.13.45
 
 Released December 29, 2026.
