@@ -3,6 +3,15 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.45
+
+Released December 29, 2026.
+
+### Changed
+
+- **coding-agent:** apply SDK argument edits ([f74aaf7](https://github.com/yannelli/pi-rust/commit/f74aaf7f633caf7d18695518bc98441dbbfbe4f6))
+- **ai:** share streamed argument edits ([6d0d10e](https://github.com/yannelli/pi-rust/commit/6d0d10e81667568dce6cbed98e7f3d427125071f))
+
 ## 0.13.44
 
 Released December 29, 2026.
