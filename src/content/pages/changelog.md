@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.41
+
+Released December 28, 2026.
+
+### Fixed
+
+- **pi-js:** load node:sqlite without a warning ([e892294](https://github.com/yannelli/pi-rust/commit/e8922945ad17fb3cebaa2cf32588b5080af47c97))
+
 ## 0.13.40
 
 Released December 28, 2026.
