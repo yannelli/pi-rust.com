@@ -1,0 +1,102 @@
+.bench-values dd { position: relative; padding-bottom: 15px; margin-bottom: 0; }
+.bench-values .bench-track { position: absolute; inset: auto 0 0; }
+.bench:not([data-ready]) .bench-track { visibility: hidden; }
+
+.bench-visual, .bench-data {
+  grid-area: chart;
+  min-width: 0;
+  padding: 30px var(--pad) 24px;
+}
+.bench-plot {
+  --plot-h: clamp(210px, 22vw, 292px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  font-size: var(--t-13);
+  color: var(--muted);
+}
+.bench-axis {
+  display: flex;
+  height: var(--plot-h);
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  line-height: 0;
+}
+.bench-columns {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  touch-action: pan-y;
+  user-select: none;
+}
+.bench-columns::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--plot-h);
+  background: repeating-linear-gradient(to bottom, var(--hairline-strong) 0 1px, transparent 1px 25%);
+  mask: repeating-linear-gradient(to right, black 0 3px, transparent 3px 7px);
+  z-index: -1;
+}
+.bench-cursor {
+  position: absolute;
+  left: 0;
+  top: -8px;
+  height: calc(var(--plot-h) + 8px);
+  width: var(--column);
+  background: linear-gradient(0deg, var(--hover), color-mix(in srgb, var(--hover) 55%, transparent));
+  border-radius: 8px 8px 0 0;
+  z-index: -2;
+  transform: translateX(var(--offset));
+  transition: transform 180ms var(--ease);
+}
+.bench-columns label { min-width: 0; flex: 1; text-align: center; }
+.bench-pair {
+  height: var(--plot-h);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(2px,.4vw,6px);
+  border-bottom: 1px solid var(--hairline-strong);
+}
+.bench-pair i {
+  width: min(29%, 36px);
+  height: var(--height);
+  background: var(--node);
+  min-height: 1px;
+  border-radius: 4px 4px 0 0;
+  transform-origin: bottom;
+  opacity: .74;
+  transition: height var(--transition), opacity 180ms;
+}
+.bench-pair i:first-child { background: var(--ours); }
+.bench-columns [data-current] .bench-pair i {
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, rgb(255 255 255 / 13%) 4px 6px);
+}
+.bench-columns [data-current] i { opacity: 1; }
+.bench-tick { display: inline-block; margin: 10px auto; border-radius: 5px; padding: 2px 7px; }
+.bench-columns [data-current] .bench-tick { background: var(--ink); color: var(--surface); font-weight: 500; }
+.bench-axis-title { margin-top: 2px; text-align: center; color: var(--graphite); font-size: var(--t-13); }
+.bench-data { padding-block: 18px; align-self: center; }
+.bench-data table { width: 100%; border-collapse: collapse; }
+.bench-data :is(td,th) { border-bottom: 1px solid var(--hairline); text-align: right; padding: 9px 10px; }
+.bench-data th { font-size: var(--t-13); font-weight: 500; color: var(--graphite); }
+.bench-data tr > :first-child { text-align: left; }
+.bench-data td:nth-child(2) { font-weight: 550; }
+.bench-data tbody tr:is(:hover,[data-current]) { background: var(--hover); }
+.bench-data tbody tr { cursor: pointer; transition: background-color 150ms var(--ease); }
+.bench-data button { min-height: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 620px) {
+  .bench-plot { --plot-h: 165px; gap: 6px; font-size: .75rem; }
+  .bench-visual { padding: 26px var(--pad) 14px; }
+  .bench-data { font-size: var(--t-13); }
+  .bench-data :is(td,th) { padding: 10px 4px; }
+  .bench-tick { padding-inline: 3px; }
+  .bench-pair i { border-radius: 2px 2px 0 0; }
+  .bench-tick[data-short$="k"] { font-size: 0; }
+  .bench-tick[data-short$="k"]::after { content: attr(data-short); font-size: .75rem; }
+}
+@media (max-width: 365px) {
+  .bench-tick, .bench-tick[data-short$="k"]::after { font-size: .68rem; padding-inline: 1px; }
+}

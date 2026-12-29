@@ -20,12 +20,12 @@ The site states nothing that the [pi-rust repository](https://github.com/yannell
 | `src/content/docs/*.md` | `crates/pi-coding-agent/docs/*.md`, `docs/providers/usage.md`, `docs/extensions/native-protocol.md`, and four README sections |
 | `src/content/pages/changelog.md` | `CHANGELOG.md` |
 | `src/content/pages/benchmarks.md` | `docs/benchmarks/README.md` |
-| `src/data/upstream.json` | The release (tag, date, assets), the star count, and the benchmark's two memory tables as numbers |
+| `src/data/upstream.json` | Release metadata, star count and benchmark medians |
 
 > [!WARNING]
 > Never edit `src/content/` or `src/data/upstream.json` by hand; the next sync overwrites them. Fix a wrong doc in yannelli/pi-rust, then sync.
 
-The sync reads two tables from the benchmark report and fails without them. The table under `## Peak memory of <N> concurrent sessions` has a column for each harness and the rows `Peak memory of all sessions`, `Peak memory per session` and `Time to first request`. The table under `## Peak memory of <N> sessions with extensions` has a row for each extension tier, with the peak of each harness in MiB.
+The benchmark chart uses median batch peaks, CPU time and time to first request from `docs/benchmarks/data/results.json`. The sync checks the peaks against both memory tables in the report. A report that links to `data/scale.json` adds separate views for larger batches and synchronized runs. Missing measurements appear as “Not tested”.
 
 ### Docs Fixes Between Releases
 

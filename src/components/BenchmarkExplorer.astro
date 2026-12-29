@@ -1,0 +1,135 @@
+---
+import upstream from '../data/upstream.json';
+import { axis, comparison, metrics, scenario, valueLabel, type Point } from '../lib/benchmark';
+
+const { comparisons, larger, synchronized, extensions, sessions, harnesses } = upstream.benchmark;
+const series: { id: string; label: string; points: Point[]; initial: number; note: string }[] = [
+  { id: 'sync', label: 'Synchronized', points: synchronized, initial: sessions,
+    note: 'No extensions. The first reply waits until every session has sent a request.' },
+  { id: 'sessions', label: 'Standard', points: comparisons.filter((p) => !p.extensions), initial: sessions,
+    note: 'No extensions. Each session starts replay independently.' },
+  { id: 'extensions', label: 'Extensions', points: comparisons.filter((p) => p.sessions === extensions.sessions), initial: 2,
+    note: `${extensions.sessions} sessions with the same extension packages in both harnesses.` },
+  { id: 'scale', label: 'Large batches', points: larger, initial: 500,
+    note: 'No extensions. Sessions start independently and can finish before others send a request.' },
+];
+const groups = series.filter((group) => group.points.length);
+const group = groups[0];
+const selected = group.points.find((p) => p.sessions === sessions) ?? group.points[0];
+const gib = group.id === 'sync';
+const ticks = axis(group.points, 'memory', gib);
+const names = ['pi-rust', 'Node pi'];
+---
+
+<figure class="bench" data-explorer>
+  <div class="bench-toolbar" hidden>
+    <fieldset class="bench-tabs">
+      <legend class="sr-only">Workload</legend>
+      {groups.map(({ label, id }, index) => (
+        <label data-short={id === 'sync' ? 'Synced' : id === 'scale' ? 'Large' : label}>
+          <input class="sr-only" type="radio" name="workload" aria-label={label} value={id} checked={index === 0} />
+          {label}
+        </label>
+      ))}
+      <i aria-hidden="true"></i>
+    </fieldset>
+    <button type="button" class="bench-export" data-export aria-label="Download CSV" title="Download this workload as CSV">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></svg>
+      <span>Download CSV</span>
+    </button>
+  </div>
+  <div class="bench-panel">
+    <div class="bench-controls" hidden>
+      <fieldset class="bench-metrics">
+        <legend class="sr-only">Measurement</legend>
+        <i aria-hidden="true"></i>
+        {Object.entries(metrics).map(([key, metric]) => (
+          <label>
+            <input type="radio" name="metric" value={key} checked={key === 'memory'} class="sr-only" />
+            {metric.title}
+          </label>
+        ))}
+      </fieldset>
+      <button type="button" class="bench-view" data-view aria-label="Show table" title="Show table">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8h16M2 12.5h16M8 8v9"/></svg>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h14M4 14V8m4 6V4m4 10V9m4 5V2"/></svg>
+        <span>Table</span>
+      </button>
+    </div>
+
+    <div class="bench-focus">
+      <div class="bench-step">
+        <strong data-scenario>{scenario(selected)}</strong>
+        <div hidden data-steppers>
+          {['Previous', 'Next'].map((direction) => (
+            <button type="button" aria-label={`${direction} count`}>
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg>
+            </button>
+          ))}
+        </div>
+      </div>
+      <dl class="bench-values">
+        {harnesses.map((h, i) => (
+          <div>
+            <dt><i aria-hidden="true"></i>{names[i]} <small>{h.name.split(' ').at(-1)}</small></dt>
+            <dd>
+              <span data-number>{selected.values[i] ? valueLabel(selected.values[i].memory, 'memory', gib) : 'Not tested'}</span>
+              <small data-unit>{selected.values[i] && (gib ? 'GiB' : 'MiB')}</small>
+              <span class="bench-track" aria-hidden="true"><i></i></span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p data-comparison>{comparison(selected, 'memory')}</p>
+      <span class="sr-only" role="status" aria-atomic="true" data-announcement></span>
+    </div>
+
+    <div class="bench-visual">
+      <div class="bench-plot">
+        <div class="bench-axis" aria-hidden="true">
+          {ticks.labels.map((label) => <span>{label}</span>)}
+        </div>
+        {groups.map(({ id, points, initial, note }) => {
+          const counts = points.map((point) => id === 'extensions' ? point.extensions : point.sessions);
+          return (
+            <fieldset class="bench-columns" hidden={id !== group.id} data-series={id} data-note={note} data-points={JSON.stringify(points)}>
+              <legend class="sr-only">{id === 'extensions' ? 'Extension packages' : 'Concurrent sessions'}</legend>
+              <span class="bench-cursor" aria-hidden="true"></span>
+              {points.map((point, index) => (
+                <label>
+                  <input type="radio" class="sr-only" name={id} value={counts[index]} checked={index === Math.max(0, counts.indexOf(initial))} aria-label={scenario(point)} />
+                  <span class="bench-pair" aria-hidden="true">
+                    {point.values.map((m) => <i hidden={!m} style={`--height:${100 * (m?.memory ?? 0) / ticks.max}%`}></i>)}
+                  </span>
+                  <span class="bench-tick" data-short={counts[index] >= 1000 ? counts[index]/1000 + 'k' : counts[index]}>
+                    {counts[index].toLocaleString('en-US')}
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+          );
+        })}
+      </div>
+      <div class="bench-axis-title" data-axis-title>Concurrent sessions</div>
+    </div>
+    <div class="bench-data" hidden>
+      <table>
+        <caption class="sr-only"></caption>
+        <thead><tr><th scope="col">Sessions</th><th scope="col">pi-rust</th><th scope="col">Node pi</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <figcaption>
+      <span data-note-text>{group.note}</span>
+      <span data-detail></span>
+      <a href="#measurement">Methodology</a>
+    </figcaption>
+  </div>
+</figure>
+<script>
+  import '../scripts/benchmark';
+</script>
+<style is:global>
+  @import '../styles/benchmark.css';
+  @import '../styles/benchmark-plot.css';
+</style>

@@ -1,29 +1,117 @@
 ---
-import Markdown from '../components/Markdown.astro';
 import { getEntry, render } from 'astro:content';
-import Docs from '../layouts/Docs.astro';
-import BenchmarkChart from '../components/BenchmarkChart.astro';
+import Base from '../layouts/Base.astro';
+import { benchmarkTables } from '../lib/benchmark-tables';
+import { withKeys } from '../lib/keys';
+import BenchmarkExplorer from '../components/BenchmarkExplorer.astro';
+import { techArticle, breadcrumbs } from '../lib/seo';
+import { RELEASE, REPO_URL } from '../lib/site';
 import upstream from '../data/upstream.json';
 
 const page = (await getEntry('pages', 'benchmarks'))!;
 const { Content, headings } = await render(page);
-const { sessions, harnesses, extensions } = upstream.benchmark;
-const [rust, node] = harnesses;
-const mib = (value: number) => Math.round(value).toLocaleString('en-US');
-const most = extensions.tiers.at(-1)!.label;
-
-const title = `Memory with ${sessions} concurrent sessions`;
-const description = `With ${sessions} concurrent sessions and no extensions, pi-rust peaked at ${mib(rust.peakMiB)} MiB in total and Node pi at ${mib(node.peakMiB)} MiB. The report also loads up to ${most} npm extension packages.`;
+const report = page.rendered?.html;
+const { comparisons, larger, synchronized } = upstream.benchmark;
+const most = Math.max(...[...comparisons, ...larger, ...synchronized].map((point) => point.sessions));
+const { title, ref = RELEASE.tag, source } = page.data;
+const description = `Compare pi-rust and Node pi on four recorded coding tasks, with up to ${most.toLocaleString('en-US')} concurrent sessions.`;
+const path = Astro.url.pathname;
+const image = '/og/benchmarks.png';
+const schema = [
+  techArticle({ title, description, path, image }),
+  breadcrumbs([{ name: 'pi-rust', path: '/' }, { name: title, path }]),
+];
 ---
 
-<Docs title={title} description={description} group="Benchmarks" source={page.data.source} sourceRef={page.data.ref} headings={headings} image="/og/benchmarks.png">
-  <div slot="before" class="bench-top"><BenchmarkChart extensions /></div>
-  <Markdown entry={page}><Content /></Markdown>
-</Docs>
+<Base title={title} description={description} type="article" image={image} schema={schema}>
+  <article class="page benchmark-page">
+    <header class="report-heading">
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+    <BenchmarkExplorer />
+    <div class="report">
+      <aside data-pagefind-ignore>
+        <details open>
+          <summary>Report sections</summary>
+          <nav aria-label="Report sections">
+            <a href="#report">Full report</a>
+            {headings.filter((h) => h.depth === 2).map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
+          </nav>
+        </details>
+      </aside>
+      <section id="report">
+        <div class="report-title">
+          <h2>Full report</h2>
+          <a href={`${REPO_URL}/blob/${ref}/${source}`} class="docs__source">Source on GitHub</a>
+        </div>
+        <div class="prose">
+          {report ? <Fragment set:html={benchmarkTables(withKeys(report))} /> : <Content />}
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<script>
+  const sections = document.querySelector<HTMLDetailsElement>('.report details')!;
+  const compact = matchMedia('(max-width: 850px)');
+  const setOpen = () => (sections.open = !compact.matches);
+  compact.addEventListener('change', setOpen);
+  setOpen();
+  const links = [...sections.querySelectorAll('a')];
+  const targets = links.map((a) => document.getElementById(a.hash.slice(1))!);
+  function trackSection() {
+    const index = targets.findLastIndex((section) => section.getBoundingClientRect().top <= 110);
+    links.forEach((link, i) => {
+      if (i === index) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  document.addEventListener('scroll', trackSection, { passive: true });
+  trackSection();
+</script>
 
 <style>
-  .bench-top {
-    max-width: 640px;
-    margin-top: 28px;
+  .report-heading { padding: clamp(32px,5vw,64px) 0 32px; }
+  h1 { font-weight: 570; font-size: clamp(2rem, 5vw, 3.75rem); letter-spacing: -.052em; line-height: 1.08; }
+  .report-heading p { margin-top: 12px; color: var(--graphite); font-size: clamp(1rem,1.5vw,1.125rem); }
+  .report { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 8%; margin-top: 68px; }
+  .report section { grid-area: 1 / 1; }
+  .report-title { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+  .report-title h2 { font-size: var(--t-32); letter-spacing: -.04em; font-weight: 550; }
+  .report-title a { color: var(--graphite); font-size: var(--t-14); text-underline-offset: 4px; }
+  .report .prose { max-width: none; overflow-wrap: anywhere; }
+  .prose > :global(p), .prose > :global(ul) { max-width: var(--measure); }
+  .prose :global(.tasks td:first-child code) { white-space: nowrap; }
+  .prose :global(.tasks td:nth-child(2)) { overflow-wrap: normal; min-width: 14em; }
+  @media (max-width: 700px) {
+    .prose :global(.table--stack td) { text-align: left !important; }
+    .prose :global(.tasks tr) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px 4px;
+      padding: 16px;
+    }
+    .prose :global(.tasks td) { padding: 0; }
+    .prose :global(.tasks td:nth-child(-n+2)) { grid-column: 1 / -1; min-width: 0; }
+    .prose :global(.tasks td:nth-child(2)::before) { content: none; }
+    .prose :global(.tasks td:nth-child(n+3)) {
+      color: var(--ink);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+  aside { position: sticky; top: calc(var(--header) + 28px); align-self: start; max-height: calc(100dvh - 120px); overflow: auto; }
+  summary { display: none; }
+  aside a { display: block; padding: 5px 16px; text-decoration: none; color: var(--muted); font-size: var(--t-14);
+    line-height: 1.4; border-left: 1px solid var(--hairline-strong); }
+  aside a:is(:hover, [aria-current]) { color: var(--ink); border-color: var(--ink); }
+  @media (max-width: 850px) {
+    .report-heading { padding-bottom: 20px; }
+    .report { display: block; margin-top: 36px; }
+    aside { position: static; max-height: none; margin-bottom: 24px; }
+    summary { display: list-item; cursor: pointer; padding-block: 10px; font-size: var(--t-14); }
+    .report-title h2 { font-size: var(--t-24); }
   }
 </style>

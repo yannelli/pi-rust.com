@@ -120,7 +120,227 @@
           ]
         }
       ]
-    }
+    },
+    "comparisons": [
+      {
+        "sessions": 20,
+        "extensions": 0,
+        "values": [
+          {
+            "memory": 383.43359375,
+            "first": 0.0654,
+            "cpu": 0.1717,
+            "runs": 3
+          },
+          {
+            "memory": 1761.89453125,
+            "first": 0.46915,
+            "cpu": 0.6361,
+            "runs": 3
+          }
+        ]
+      },
+      {
+        "sessions": 50,
+        "extensions": 0,
+        "values": [
+          {
+            "memory": 871.76171875,
+            "first": 0.13985,
+            "cpu": 0.12555,
+            "runs": 3
+          },
+          {
+            "memory": 4336.4375,
+            "first": 1.2019,
+            "cpu": 0.5767,
+            "runs": 3
+          }
+        ]
+      },
+      {
+        "sessions": 100,
+        "extensions": 0,
+        "values": [
+          {
+            "memory": 1715.69921875,
+            "first": 0.2686,
+            "cpu": 0.1773,
+            "runs": 3
+          },
+          {
+            "memory": 8682.9921875,
+            "first": 2.4275,
+            "cpu": 0.677,
+            "runs": 3
+          }
+        ]
+      },
+      {
+        "sessions": 200,
+        "extensions": 0,
+        "values": [
+          {
+            "memory": 3305.0234375,
+            "first": 0.47650000000000003,
+            "cpu": 0.17714999999999997,
+            "runs": 3
+          },
+          {
+            "memory": 17289.1953125,
+            "first": 5.2006,
+            "cpu": 0.6792,
+            "runs": 3
+          }
+        ]
+      },
+      {
+        "sessions": 400,
+        "extensions": 0,
+        "values": [
+          {
+            "memory": 6566.94921875,
+            "first": 0.9271,
+            "cpu": 0.18295,
+            "runs": 3
+          },
+          {
+            "memory": 30707.51953125,
+            "first": 10.7623,
+            "cpu": 0.7283,
+            "runs": 3
+          }
+        ]
+      },
+      {
+        "sessions": 20,
+        "extensions": 2,
+        "values": [
+          {
+            "memory": 4592.5859375,
+            "first": 1.686,
+            "cpu": 1.2819,
+            "runs": 3
+          },
+          {
+            "memory": 7780.49609375,
+            "first": 4.3504000000000005,
+            "cpu": 3.53835,
+            "runs": 3
+          }
+        ]
+      },
+      {
+        "sessions": 50,
+        "extensions": 2,
+        "values": [
+          {
+            "memory": 10094.3671875,
+            "first": 4.335,
+            "cpu": 1.2833,
+            "runs": 3
+          },
+          {
+            "memory": 19593.421875,
+            "first": 11.611,
+            "cpu": 3.6841,
+            "runs": 3
+          }
+        ]
+      },
+      {
+        "sessions": 100,
+        "extensions": 2,
+        "values": [
+          {
+            "memory": 17528.9765625,
+            "first": 8.83055,
+            "cpu": 1.33325,
+            "runs": 3
+          },
+          {
+            "memory": 37327.14453125,
+            "first": 24.4649,
+            "cpu": 3.8992,
+            "runs": 3
+          }
+        ]
+      },
+      {
+        "sessions": 20,
+        "extensions": 6,
+        "values": [
+          {
+            "memory": 5482.75,
+            "first": 2.5184499999999996,
+            "cpu": 2.1509,
+            "runs": 3
+          },
+          {
+            "memory": 15861.21484375,
+            "first": 9.80505,
+            "cpu": 8.851,
+            "runs": 3
+          }
+        ]
+      },
+      {
+        "sessions": 50,
+        "extensions": 6,
+        "values": [
+          {
+            "memory": 12187.8203125,
+            "first": 6.6561,
+            "cpu": 2.19545,
+            "runs": 3
+          },
+          {
+            "memory": 37547.50390625,
+            "first": 27.144,
+            "cpu": 9.3803,
+            "runs": 3
+          }
+        ]
+      },
+      {
+        "sessions": 20,
+        "extensions": 24,
+        "values": [
+          {
+            "memory": 8511.64453125,
+            "first": 4.75595,
+            "cpu": 3.90395,
+            "runs": 3
+          },
+          {
+            "memory": 21902.7734375,
+            "first": 26.09035,
+            "cpu": 19.62875,
+            "runs": 3
+          }
+        ]
+      },
+      {
+        "sessions": 20,
+        "extensions": 56,
+        "values": [
+          {
+            "memory": 13633.078125,
+            "first": 10.10205,
+            "cpu": 7.5908,
+            "runs": 3
+          },
+          {
+            "memory": 28248.984375,
+            "first": 50.6228,
+            "cpu": 35.97215,
+            "runs": 3
+          }
+        ]
+      }
+    ],
+    "larger": [],
+    "synchronized": []
   },
   "parity": {
     "url": "https://github.com/yannelli/pi-rust/issues/30",

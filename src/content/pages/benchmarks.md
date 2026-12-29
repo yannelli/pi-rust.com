@@ -1,5 +1,5 @@
 ---
-title: "Memory with 100 concurrent sessions"
+title: "Session benchmarks"
 source: "docs/benchmarks/README.md"
 ref: "v0.13.42"
 ---
