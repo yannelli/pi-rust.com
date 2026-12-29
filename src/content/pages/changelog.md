@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 0.13.48
+
+Released December 29, 2026.
+
+### Fixed
+
+- **extensions:** stay on QuickJS when Node misses every engine range ([737aa02](https://github.com/yannelli/pi-rust/commit/737aa0234e8a2f6a60ccc9acb436d5d2522843f5))
+
 ## 0.13.47
 
 Released December 29, 2026.
