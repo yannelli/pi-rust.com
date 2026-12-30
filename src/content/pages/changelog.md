@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 1.4.2
+
+Released December 29, 2026.
+
+### Fixed
+
+- **acp:** read terminal output before reporting exit ([7620707](https://github.com/yannelli/pi-rust/commit/7620707a89dcef65595931e031205f6449beaf4f))
+
 ## 1.4.1
 
 Released December 29, 2026.

@@ -4,7 +4,7 @@ description: "Created: 2026-11-04. Last updated: 2026-11-04. pi-rust can keep sk
 group: "Use pi"
 order: 15
 source: "crates/pi-coding-agent/docs/deferred-context.md"
-ref: "v1.4.1"
+ref: "v1.4.2"
 lead: false
 ---
 

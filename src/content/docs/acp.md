@@ -4,7 +4,7 @@ description: "pi --mode acp runs pi as an Agent Client Protocol (ACP) server ove
 group: "Editors and tools"
 order: 31
 source: "crates/pi-coding-agent/docs/acp.md"
-ref: "v1.4.1"
+ref: "v1.4.2"
 lead: false
 ---
 
@@ -27,7 +27,7 @@ Add this to the Zed `settings.json`:
 
 ## Version reporting
 
-Some clients check `pi --version` before launching the agent. pi-rust versions have the major and minor version of the upstream pi release in [`syncedVersion`](https://github.com/yannelli/pi-rust/blob/v1.4.1/docs/parity/upstream.json) and a patch version at least as high, so a check for that release or an older one passes without setup.
+Some clients check `pi --version` before launching the agent. pi-rust versions have the major and minor version of the upstream pi release in [`syncedVersion`](https://github.com/yannelli/pi-rust/blob/v1.4.2/docs/parity/upstream.json) and a patch version at least as high, so a check for that release or an older one passes without setup.
 
 To report `syncedVersion` itself, set `PI_REPORT_UPSTREAM_VERSION=1` in the client's launch environment. It applies to the probe and the ACP process: `--version`, `-v`, the `initialize` response's `agentInfo.version`, and the session startup message.
 
