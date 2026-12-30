@@ -1,5 +1,5 @@
 import upstream from './upstream.json';
-import { paritySentence } from '../lib/parity';
+import { SYNCED_VERSION, UPSTREAM_VERSION, paritySentence } from '../lib/parity';
 import { PARITY_REPORT_URL } from '../lib/site';
 
 /**
@@ -31,7 +31,7 @@ export const FAQ: { id: string; question: string; answer: string; links?: { labe
     id: 'parity',
     question: 'Does pi-rust have full parity with pi?',
     answer: [
-      'pi-rust is a 1:1 port, and a workflow compares it with upstream pi every day.',
+      `pi-rust ${upstream.version} has full parity with upstream pi ${SYNCED_VERSION}. Upstream pi is at ${UPSTREAM_VERSION}, and a workflow compares the two every day and lists what pi-rust has not ported yet.`,
       paritySentence,
       'Session files, settings, config paths, and RPC and JSON events match pi byte for byte.',
     ]
@@ -53,8 +53,14 @@ export const FAQ: { id: string; question: string; answer: string; links?: { labe
     id: 'difference-from-pi',
     question: 'How is pi-rust different from pi?',
     answer:
-      'pi-rust has everything in pi, runs without Node.js, and adds /diff, /review, /undo, /retry, pi doctor, run limits, structured output, ACP mode, subscription usage limits, and native extensions.',
+      'pi-rust runs without Node.js and adds /diff, /review, /undo, /retry, pi doctor, run limits, structured output, ACP mode, subscription usage limits, and native extensions.',
     links: [{ label: 'Differences from upstream pi', href: '/docs/differences/' }],
+  },
+  {
+    id: 'versions',
+    question: 'How do pi-rust version numbers work?',
+    answer: `The major and minor version are those of the upstream pi release that pi-rust fully matches, and the patch version counts pi-rust releases. pi-rust ${upstream.version} matches upstream pi ${SYNCED_VERSION}.`,
+    links: [{ label: 'Releases', href: 'https://github.com/yannelli/pi-rust#releases' }],
   },
   {
     id: 'node',
@@ -104,8 +110,12 @@ export const FAQ: { id: string; question: string; answer: string; links?: { labe
   {
     id: 'update',
     question: 'How do I update pi-rust?',
-    answer: 'Run pi update --self. If you installed with Homebrew, run brew upgrade yannelli/tap/pi.',
-    links: [{ label: 'Changelog', href: '/changelog/' }],
+    answer:
+      'Run pi update --self. If you installed with Homebrew, run brew upgrade yannelli/tap/pi. To get dev or nightly builds before the next stable release, set releaseChannel to "dev" or "nightly" in ~/.pi/agent/settings.json.',
+    links: [
+      { label: 'Release channels', href: '/install/#release-channels' },
+      { label: 'Changelog', href: '/changelog/' },
+    ],
   },
   {
     id: 'license',

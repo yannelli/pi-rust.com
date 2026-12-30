@@ -11,7 +11,7 @@ test('home renders the hero, install line, and software schema without errors', 
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The pi coding agent, ported 1:1 to Rust.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The pi coding agent, ported to Rust.');
   // The drop-in section shows the parity report rows synced from the repo.
   await expect(page.locator('#drop-in .parity dt')).toHaveText(['CLI flags', 'Slash commands', 'Built-in tools', 'Extension API']);
   await expect(page.locator('[data-picker] code').first()).toContainText('pi-rust.com/install');
