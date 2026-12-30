@@ -4,7 +4,7 @@ description: "The marketplace contains native Rust extensions for pi-rust. Each 
 group: "Extensions"
 order: 40
 source: "crates/pi-coding-agent/docs/marketplace.md"
-ref: "v1.4.4"
+ref: "v1.4.5"
 lead: false
 ---
 
@@ -19,6 +19,8 @@ pi extensions info todo
 ```
 
 Search checks names, descriptions, and tags. Results show the release tag of each installed extension.
+
+Some extensions come from other repositories. For these, `pi extensions info` and the details in `/extensions` show a `Repository` line with the URL and the commit that the binary was built from.
 
 In interactive mode, `/extensions` shows the installed extensions and the marketplace. You can search, install, update, remove, enable, and disable extensions there. The [/extensions](/docs/commands/#extensions) section gives the keys.
 

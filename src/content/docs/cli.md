@@ -4,7 +4,7 @@ description: "Run pi --help to see all options. This page explains session worki
 group: "Use pi"
 order: 11
 source: "crates/pi-coding-agent/docs/cli.md"
-ref: "v1.4.4"
+ref: "v1.4.5"
 lead: false
 ---
 
@@ -215,6 +215,7 @@ pi config
 - After a change, restart pi or run `/reload`.
 - Third-party extensions are executable code. Install only sources that you trust.
 - Use the [marketplace](/docs/marketplace/) to find native Rust extensions in the signed release catalog.
+- pi builds a Rust extension from git with `cargo`, for example `pi install git:github.com/<owner>/<repo>@v1.0.0`. See [Install from git](/docs/native-extensions/#install-from-git).
 
 ## Commands from extensions
 
@@ -256,4 +257,4 @@ PI_NODE_PATH=/opt/node22/bin/node pi --extension-runtime node
 
 On QuickJS, pi caches the JavaScript it generates for larger extension files in `~/.pi/agent/cache/pi-js` (or `cache/pi-js` under your agent directory). Pi checks the file contents on each launch, so edits and package updates take effect without clearing the cache. You can delete this directory to reclaim disk space.
 
-See [Node backend](https://github.com/yannelli/pi-rust/blob/v1.4.4/docs/agents/node-compat.md#node-backend) for how the backend works.
+See [Node backend](https://github.com/yannelli/pi-rust/blob/v1.4.5/docs/agents/node-compat.md#node-backend) for how the backend works.

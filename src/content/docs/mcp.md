@@ -4,7 +4,7 @@ description: "By default pi connects every enabled MCP server of mcp.json in the
 group: "Editors and tools"
 order: 30
 source: "crates/pi-coding-agent/docs/mcp.md"
-ref: "v1.4.4"
+ref: "v1.4.5"
 lead: false
 ---
 

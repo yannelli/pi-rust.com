@@ -4,7 +4,7 @@ description: "To select a harness theme, open /settings and select Theme. The lo
 group: "Use pi"
 order: 13
 source: "crates/pi-coding-agent/docs/terminal.md"
-ref: "v1.4.4"
+ref: "v1.4.5"
 lead: false
 ---
 
