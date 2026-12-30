@@ -4,7 +4,7 @@ description: "pi-rust uses your existing pi folder: logins, settings, models, ke
 group: "Get started"
 order: 3
 source: "README.md"
-ref: "v1.4.2"
+ref: "v1.4.4"
 lead: true
 ---
 
@@ -14,6 +14,7 @@ pi-rust reads the same files as upstream pi, so the two can use one setup. To us
 | --- | --- |
 | `~/.pi/agent/auth.json` | API keys and OAuth logins from `/login` or `pi auth` |
 | `~/.pi/agent/settings.json` | Settings. In a trusted project, `<project>/.pi/settings.json` overrides them. |
+| `~/.pi/agent/appearance.json` | Logo pixels and colors, wordmark, and startup header switches (pi-rust only, see [Appearance](/docs/terminal/#appearance)). |
 | `~/.pi/agent/models.json` | Custom providers and models |
 | `~/.pi/agent/keybindings.json` | Key bindings |
 | `~/.pi/agent/mcp.json`, `<project>/.pi/mcp.json` | MCP servers |

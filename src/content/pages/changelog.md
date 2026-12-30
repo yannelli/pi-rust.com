@@ -3,6 +3,33 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 1.4.4
+
+Released December 30, 2026.
+
+### Added
+
+- **extensions:** add ui.setHeader for native extensions ([af2a24a](https://github.com/yannelli/pi-rust/commit/af2a24ae96cbcd579ad6d77f4ede45f21845c762))
+
+### Fixed
+
+- **extensions:** run ctx.reload() through the interactive reload ([1c32542](https://github.com/yannelli/pi-rust/commit/1c32542d4de84edfcefdd6d31de383a842622945))
+- **extensions:** keep extension headers in step with expansion and the theme ([5f29411](https://github.com/yannelli/pi-rust/commit/5f29411e1c0731228bef19377827104cff1598b1))
+- **coding-agent:** hide the startup help line when showHints is false ([2e1a2e3](https://github.com/yannelli/pi-rust/commit/2e1a2e3c3940c2de6d6a1b4679156d00982773fd))
+
+## 1.4.3
+
+Released December 30, 2026.
+
+### Added
+
+- **coding-agent:** add appearance config for logo and header ([f936a82](https://github.com/yannelli/pi-rust/commit/f936a825ef62e896e3f7989f6992fb069502ba13))
+
+### Fixed
+
+- **parity:** track agent config files and allowlist appearance.json ([1a6678d](https://github.com/yannelli/pi-rust/commit/1a6678d3cac67f461b7c81dabf3e96660ecb711e))
+- **coding-agent:** harden appearance config validation and header handling ([4ac8d58](https://github.com/yannelli/pi-rust/commit/4ac8d58fa221013d7548c283c00f6971e87fdd8a))
+
 ## 1.4.2
 
 Released December 29, 2026.

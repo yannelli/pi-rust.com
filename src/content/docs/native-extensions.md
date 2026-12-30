@@ -4,7 +4,7 @@ description: "Created 2026-10-29. Last updated 2026-12-26. A native extension is
 group: "Extensions"
 order: 41
 source: "docs/extensions/native-protocol.md"
-ref: "v1.4.2"
+ref: "v1.4.4"
 lead: false
 ---
 
@@ -99,7 +99,7 @@ A request that needs a ctx and arrives before the first event waits for that eve
 
 Requests that need a ctx:
 
-- `ui.notify`, `ui.select`, `ui.confirm`, `ui.input`, `ui.editor`, `ui.setStatus`, `ui.setTitle`, `ui.setEditorText`, `ui.getEditorText`, `ui.writeTerminal`, `ui.setWidget`, `ui.setFooter`, and `ui.custom`
+- `ui.notify`, `ui.select`, `ui.confirm`, `ui.input`, `ui.editor`, `ui.setStatus`, `ui.setTitle`, `ui.setEditorText`, `ui.getEditorText`, `ui.writeTerminal`, `ui.setWidget`, `ui.setFooter`, `ui.setHeader`, and `ui.custom`
 - `session.getEntries`, `session.getBranch`, and `session.findCustomMessageIds`
 - `model.get`, `model.set`, and `model.find`
 - `ctx.*`
@@ -144,6 +144,7 @@ Params:
 - `theme_changed`
 - `ui.working`
 - `ui.chatStyle`
+- `ui.setHeader`
 - `contextEntries`: a `resources_discover` result can have `contextEntries`. See [Deferred context](/docs/deferred-context/#extension-api-context-entries).
 - `toolResultExpander`
 - `providerAuth`: the `before_provider_auth` event. See [pi-rust events](#pi-rust-events).
@@ -418,6 +419,7 @@ A tool with `renderCall: true` or `renderResult: true` draws its own call or res
 | `ui.setStatus` | `{ key, text \| null }` | `null` |
 | `ui.setWidget` | `{ key, lines: string[] \| null, placement?: "aboveEditor" \| "belowEditor" }` | `null` |
 | `ui.setFooter` | `{ lines: string[] \| null }` | `null` |
+| `ui.setHeader` | `{ lines: string[] \| null, expandedLines?: string[] }` | `null` |
 | `ui.setTitle` | `{ title }` | `null` |
 | `ui.setWorkingMessage` | `{ message? }` | `null` |
 | `ui.setWorkingIndicator` | `{ frames?: string[], intervalMs? }` | `null` |
@@ -429,7 +431,7 @@ A tool with `renderCall: true` or `renderResult: true` draws its own call or res
 | `ui.getEditorText` | `{}` | string |
 | `ui.writeTerminal` | `{ data, tmuxPassthrough? }` | `true` when pi wrote to the terminal (`tui` mode), else `false` |
 | `ui.custom` | `{ surface, lines, overlay?, overlayOptions? }` | `{ result }` when the panel closes |
-| `ui.update` | `{ surface, lines }` | `null` |
+| `ui.update` | `{ surface, lines, expandedLines? }` | `null` |
 | `ui.close` | `{ surface, result? }` | `null` |
 
 Dialogs and `ui.custom` return error `-32001` when pi has no UI. `$/cancelRequest` closes an open dialog.
@@ -480,6 +482,7 @@ Line-based surfaces:
 
 - a widget (surface `widget:<key>`)
 - the footer (surface `footer`)
+- the startup header (surface `header`)
 - a `ui.custom` panel (surface chosen by the extension)
 
 The host renders the last lines the extension pushed, cut to the render width. Each push redraws the screen. In modes other than `tui`, widgets go to pi as plain lines and get no `ui.resize`.
@@ -492,7 +495,14 @@ When the render width or the terminal height changes, the host sends `ui.resize`
 
 A panel gets each key as `ui.key`. `data` is the raw terminal input. `key` is the key id of pi-tui `parseKey` (for example `shift+enter`, `ctrl+c`, or `q`), or `null`.
 
-The extension closes a panel with `ui.close`, and the `ui.custom` request then answers `{ result }`. When the extension cancels an open `ui.custom` with `$/cancelRequest`, pi closes the panel and sends `ui.closed`, and the request answers `{ result: null }`. `ui.close` on a widget or the footer removes it.
+The extension closes a panel with `ui.close`, and the `ui.custom` request then answers `{ result }`. When the extension cancels an open `ui.custom` with `$/cancelRequest`, pi closes the panel and sends `ui.closed`, and the request answers `{ result: null }`. `ui.close` on a widget, the header, or the footer removes it.
+
+`ui.setHeader` replaces the logo, version, and key hints at the top of the TUI. It does nothing in other modes.
+
+- pi shows `expandedLines` while tool output is expanded (`app.tools.expand`), and `lines` otherwise. Without `expandedLines`, it always shows `lines`. Each `ui.setHeader` and `ui.update` replaces both.
+- `lines: null` restores the built-in header.
+- The last extension that sets a header owns it. pi sends `ui.closed` with the surface `header` to the extension that it replaces. That extension cannot change or remove the new header. A new `ui.setHeader` takes the header back, so do not send one in answer to `ui.closed`.
+- To change only the logo or hide parts of the built-in header, use [`appearance.json`](/docs/terminal/#appearance).
 
 ### Session, model, and tools
 
