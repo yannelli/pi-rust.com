@@ -3,6 +3,14 @@ title: "Changelog"
 source: "CHANGELOG.md"
 ---
 
+## 1.4.6
+
+Released December 30, 2026.
+
+### Added
+
+- **coding-agent:** add release channel setting ([c768dc7](https://github.com/yannelli/pi-rust/commit/c768dc77fac0485df91892d202a5a757d4c4c422))
+
 ## 1.4.5
 
 Released December 30, 2026.

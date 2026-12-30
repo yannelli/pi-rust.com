@@ -4,7 +4,7 @@ description: "Run pi --help to see all options. This page explains session worki
 group: "Use pi"
 order: 11
 source: "crates/pi-coding-agent/docs/cli.md"
-ref: "v1.4.5"
+ref: "v1.4.6"
 lead: false
 ---
 
@@ -257,4 +257,4 @@ PI_NODE_PATH=/opt/node22/bin/node pi --extension-runtime node
 
 On QuickJS, pi caches the JavaScript it generates for larger extension files in `~/.pi/agent/cache/pi-js` (or `cache/pi-js` under your agent directory). Pi checks the file contents on each launch, so edits and package updates take effect without clearing the cache. You can delete this directory to reclaim disk space.
 
-See [Node backend](https://github.com/yannelli/pi-rust/blob/v1.4.5/docs/agents/node-compat.md#node-backend) for how the backend works.
+See [Node backend](https://github.com/yannelli/pi-rust/blob/v1.4.6/docs/agents/node-compat.md#node-backend) for how the backend works.
