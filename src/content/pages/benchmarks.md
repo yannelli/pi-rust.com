@@ -1,7 +1,7 @@
 ---
 title: "Session benchmarks"
 source: "docs/benchmarks/README.md"
-ref: "v1.4.7"
+ref: "main"
 ---
 
 With 100 concurrent sessions and no extensions, pi-rust used about a fifth of Node pi's peak memory: 1,716 MiB versus 8,683 MiB.
@@ -102,8 +102,6 @@ The provider started each replay as soon as the session connected. In the 2,200-
 
 The provider waited for every session's first request before streaming any replies. Both harnesses ran the same mix of tasks at each shared session count. Elapsed time includes the wait.
 
-At 250 sessions, pi-rust peaked at 4.32 GiB and Node pi at 21.23 GiB. The median time to first request was 0.59 s for pi-rust and 5.54 s for Node pi.
-
 | Sessions | Harness | Peak (GiB) | In replay | First request (s) | Elapsed (s) |
 | ---: | --- | ---: | ---: | ---: | ---: |
 | 25 | pi-rust | 0.47 | 25 | 0.08 | 23.4 |
@@ -120,7 +118,7 @@ At 250 sessions, pi-rust peaked at 4.32 GiB and Node pi at 21.23 GiB. The median
 | 2,000 | pi-rust | 38.80 | 2,000 | 6.28 | 51.8 |
 | 2,200 | pi-rust | 41.96 | 2,200 | 9.13 | 79.1 |
 
-Replay delay measures how late the provider sent the last event of a reply. In synchronized runs, the recorded schedule for each first reply starts when the provider resumes that reply. The longest delay was 0.61 s at 2,000 synchronized sessions and 13.92 s at 2,200. The 600-session Node pi run had a 5.33 s delay. Elapsed times include the wait.
+Replay delay measures how late the provider sent the last event of a reply. In synchronized runs, the recorded schedule for each first reply starts when the provider resumes that reply. The longest delay was 0.61 s at 2,000 synchronized sessions and 13.92 s at 2,200. The 600-session Node pi run had a 5.33 s delay.
 
 ## Single-session startup
 
@@ -138,7 +136,7 @@ The slowest starts for pi-rust with 2 extensions and Node pi with 24 coincided w
 
 ## Workload
 
-Each [task](https://github.com/yannelli/pi-rust/tree/v1.4.7/scripts/session-bench/tasks/) has a Python project, a prompt and a check script. Batches cycle through the tasks in order, so a batch of 100 runs each task 25 times.
+Each [task](https://github.com/yannelli/pi-rust/tree/main/scripts/session-bench/tasks/) has a Python project, a prompt and a check script. Batches cycle through the tasks in order, so a batch of 100 runs each task 25 times.
 
 | Task | Prompt | Requests | Tool calls | Recorded length (s) |
 | --- | --- | ---: | ---: | ---: |
@@ -149,7 +147,7 @@ Each [task](https://github.com/yannelli/pi-rust/tree/v1.4.7/scripts/session-benc
 
 ### Replay checks
 
-The [local provider](https://github.com/yannelli/pi-rust/blob/v1.4.7/scripts/session-bench/provider.py) replays [sessions](https://github.com/yannelli/pi-rust/tree/v1.4.7/scripts/session-bench/traces/) recorded with Node pi 1.12.0 and Claude Sonnet 5.6 (`--thinking high`) over the Anthropic Messages API.
+The [local provider](https://github.com/yannelli/pi-rust/blob/main/scripts/session-bench/provider.py) replays [sessions](https://github.com/yannelli/pi-rust/tree/main/scripts/session-bench/traces/) recorded with Node pi 1.12.0 and Claude Sonnet 5.6 (`--thinking high`) over the Anthropic Messages API.
 
 For a session to pass:
 
@@ -163,7 +161,7 @@ For a session to pass:
 | --- | --- |
 | Batch peak | The batch cgroup's `memory.peak`, including kernel memory and cached files written during the run. |
 | Session peak | Each session's `memory.peak`, including the harness, sandbox and tools. |
-| Harness peak RSS | `VmHWM` from `/proc/<pid>/status` for `pi` or `node`. RSS includes shared pages that the kernel may charge to a different cgroup. |
+| Harness peak RSS | `VmHWM` from `/proc/<pid>/status` for `pi` or `node`. RSS includes shared pages that the kernel can charge to a different cgroup. |
 | Summed PSS and RSS | Highest batch totals from `/proc/<pid>/smaps_rollup`. PSS divides shared pages among processes. RSS counts them once per process. |
 | CPU time | `usage_usec` from the session cgroup's `cpu.stat`, including tools. |
 | First request | Time from process launch until the provider receives the request, including any wait for a CPU. |
@@ -173,7 +171,7 @@ The kernel tracks cgroup peaks continuously. The runner samples RSS and PSS ever
 
 ## Extensions
 
-On December 28, 2026, `scripts/compare-npm-extensions.mjs --top 70` ranked npm packages with the `pi-package` keyword and a `pi.extensions` entry by downloads. Of those 70, 56 passed all four tasks in both harnesses and loaded together. The [tiers](https://github.com/yannelli/pi-rust/blob/v1.4.7/scripts/session-bench/tiers.json) take the first 2, 6, 24 or 56 of those packages in rank order.
+On December 28, 2026, `scripts/compare-npm-extensions.mjs --top 70` ranked npm packages with the `pi-package` keyword and a `pi.extensions` entry by downloads. Of those 70, 56 passed all four tasks in both harnesses and loaded together. The [tiers](https://github.com/yannelli/pi-rust/blob/main/scripts/session-bench/tiers.json) take the first 2, 6, 24 or 56 of those packages in rank order.
 
 | Excluded packages | Reason |
 | --- | --- |
@@ -245,7 +243,7 @@ python3 bench.py suite scale --harnesses pi-rust --sessions 2000 --rounds 1 \
   --tiers none --cpu-weight 100 --memory-max 42G --sync-start
 ```
 
-Normal and synchronized runs can share a suite name. `suite.json` records the first invocation. Each batch’s `result.json` records its own settings.
+Normal and synchronized runs can share a suite name. `suite.json` records the first invocation. Each batch's `result.json` records its own settings.
 
 Other commands in `scripts/session-bench/`:
 
@@ -255,6 +253,6 @@ Other commands in `scripts/session-bench/`:
 
 ## Data
 
-- [Results](https://github.com/yannelli/pi-rust/blob/v1.4.7/docs/benchmarks/data/results.json): batches keyed by `<suite>/<harness>/<tier>/<sessions>`. Each `sessions_detail` row lists the task, cgroup peak and harness RSS in KiB, then CPU time, time to first request and duration in seconds.
-- [Larger batches](https://github.com/yannelli/pi-rust/blob/v1.4.7/docs/benchmarks/data/scale.json): one record per run. `scale` uses normal replay and `sync` waits for all first requests. Memory is in MiB and times are in seconds. These results predate the interrupted-stream check. `report.py` does not export this file.
-- [Extension checks](https://github.com/yannelli/pi-rust/blob/v1.4.7/docs/benchmarks/data/screen.json): pass counts, failures, timing, peak memory and stderr for each package. These checks ran without a warm-up, so peaks include the first read of package files.
+- [Results](https://github.com/yannelli/pi-rust/blob/main/docs/benchmarks/data/results.json): batches keyed by `<suite>/<harness>/<tier>/<sessions>`. Each `sessions_detail` row lists the task, cgroup peak and harness RSS in KiB, then CPU time, time to first request and duration in seconds.
+- [Larger batches](https://github.com/yannelli/pi-rust/blob/main/docs/benchmarks/data/scale.json): one record per run. `scale` uses normal replay and `sync` waits for all first requests. Memory is in MiB and times are in seconds. These results predate the interrupted-stream check. `report.py` does not export this file.
+- [Extension checks](https://github.com/yannelli/pi-rust/blob/main/docs/benchmarks/data/screen.json): pass counts, failures, timing, peak memory and stderr for each package. These checks ran without a warm-up, so peaks include the first read of package files.
