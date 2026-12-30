@@ -6,7 +6,7 @@ import InstallPicker from '../components/InstallPicker.astro';
 import BenchmarkChart from '../components/BenchmarkChart.astro';
 import upstream from '../data/upstream.json';
 import { software } from '../lib/seo';
-import { parityRows } from '../lib/parity';
+import { SYNCED_VERSION, UPSTREAM_VERSION, parityRows } from '../lib/parity';
 import { AUTHOR, PARITY_REPORT_URL, RELEASE, REPO_URL, SUMMARY, UPSTREAM_PI_URL, formatDate } from '../lib/site';
 
 const description = SUMMARY;
@@ -77,12 +77,12 @@ const PROVIDERS = [
   title="pi-rust"
   fullTitle="pi-rust: a drop-in Rust port of the pi coding agent"
   description={description}
-  imageAlt="pi-rust: the pi coding agent, ported 1:1 to Rust"
+  imageAlt="pi-rust: the pi coding agent, ported to Rust"
   schema={[software(description)]}
 >
   <section class="hero page" aria-labelledby="hero-title">
     <div class="hero__copy">
-      <h1 id="hero-title">The pi coding agent, ported 1:1 to&nbsp;Rust.</h1>
+      <h1 id="hero-title">The pi coding agent, ported to&nbsp;Rust.</h1>
       <p class="hero__lead">
         A drop-in replacement for pi. It reads your <code>~/.pi/agent</code> setup and runs your extensions, skills, and
         packages as they are, from one binary with no&nbsp;Node.js.
@@ -127,8 +127,11 @@ const PROVIDERS = [
         <a class="link" href="/docs/cli/#extension-runtime">Extension runtime</a>
       </li>
       <li>
-        <h3>1:1 parity, checked daily</h3>
-        <p>A workflow compares pi-rust with upstream pi every day. In the latest report, pi-rust has:</p>
+        <h3>Full parity with pi {SYNCED_VERSION}</h3>
+        <p>
+          The major and minor version name the upstream release pi-rust fully matches. Against pi {UPSTREAM_VERSION},
+          the daily check shows:
+        </p>
         <dl class="parity">
           {parityRows.map((row) => (
             <div>
@@ -180,7 +183,7 @@ const PROVIDERS = [
     <div class="band__text">
       <h2 id="adds-title">What pi-rust adds to pi</h2>
       <p>
-        Everything in pi, plus:
+        Beyond upstream pi:
       </p>
     </div>
     <ul class="adds">
@@ -218,7 +221,7 @@ const PROVIDERS = [
     <h2 id="credit-title">Who makes pi-rust</h2>
     <p>
       <a href={AUTHOR.url} rel="author">{AUTHOR.name}</a>, a software engineer in New York, builds and maintains pi-rust.
-      It's a 1:1 Rust port of <a href={UPSTREAM_PI_URL} rel="noopener">pi</a>,{' '}
+      It's a Rust port of <a href={UPSTREAM_PI_URL} rel="noopener">pi</a>,{' '}
       <a href={PARITY_REPORT_URL} rel="noopener">checked against upstream every day</a>.
     </p>
     <div class="credit__actions">

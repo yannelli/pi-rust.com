@@ -14,6 +14,10 @@ const SHOWN = [
 
 export const PARITY_DATE = upstream.parity.date;
 
+/** The upstream pi release pi-rust fully matches, and the newest upstream release. */
+export const SYNCED_VERSION = upstream.parity.syncedVersion;
+export const UPSTREAM_VERSION = upstream.parity.upstreamVersion;
+
 export const parityRows = SHOWN.flatMap(({ section, label, noun }) => {
   const row = upstream.parity.sections.find((s) => s.name === section);
   return row ? [{ label, noun, missing: row.missing, complete: row.missing === 0 }] : [];
