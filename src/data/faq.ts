@@ -91,8 +91,9 @@ export const FAQ: { id: string; question: string; answer: string; links?: { labe
   },
   {
     id: 'editors',
-    question: 'Does pi-rust work in Zed or other editors?',
-    answer: 'Yes. pi --mode acp runs pi as an agent inside Zed and other ACP editors, with no adapter.',
+    question: 'Which editors work with pi-rust?',
+    answer:
+      'Any editor that supports the Agent Client Protocol (ACP). Run pi --mode acp without a separate adapter. ACP mode is optimized for Paseo and Zed.',
     links: [{ label: 'ACP mode', href: '/docs/acp/' }],
   },
   {

@@ -1,6 +1,6 @@
 ---
-title: "ACP mode for Zed and other editors"
-description: "pi --mode acp runs pi as an Agent Client Protocol (ACP) server over stdio, so editors such as Zed can use pi as an external agent."
+title: "ACP mode"
+description: "Use pi with any editor that supports the Agent Client Protocol (ACP). ACP mode is optimized for Paseo and Zed."
 group: "Editors and tools"
 order: 31
 source: "crates/pi-coding-agent/docs/acp.md"
