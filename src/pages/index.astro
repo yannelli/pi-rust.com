@@ -38,8 +38,8 @@ const ADDITIONS = [
     href: '/docs/cli/#run-limits',
   },
   {
-    name: 'ACP mode for Zed',
-    text: 'pi --mode acp runs pi as an agent inside Zed and other ACP editors. Upstream pi needs a separate adapter.',
+    name: 'ACP mode',
+    text: 'pi --mode acp works with any editor that supports ACP. It’s optimized for Paseo and Zed.',
     href: '/docs/acp/',
   },
   {
@@ -204,7 +204,8 @@ const PROVIDERS = [
       <h2 id="models-title">Providers, MCP, and editors</h2>
       <p>
         Every provider pi supports, plus Cursor and Google Antigravity subscriptions. Log in with <code>/login</code> or
-        an API key. MCP servers connect over stdio and HTTP, and pi runs inside Zed through ACP.
+        an API key. MCP servers connect over stdio and HTTP. You can use pi in any editor that supports the Agent
+        Client Protocol (ACP).
       </p>
       <p>
         <a class="link" href="/docs/providers/">Providers and logins</a>

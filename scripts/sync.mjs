@@ -63,7 +63,8 @@ const FILES = [
   { path: 'crates/pi-coding-agent/docs/providers.md', slug: 'providers', group: 'Models and logins', order: 20 },
   { path: 'docs/providers/usage.md', slug: 'usage-limits', group: 'Models and logins', order: 21 },
   { path: 'crates/pi-coding-agent/docs/mcp.md', slug: 'mcp', group: 'Editors and tools', order: 30, title: 'MCP servers' },
-  { path: 'crates/pi-coding-agent/docs/acp.md', slug: 'acp', group: 'Editors and tools', order: 31, title: 'ACP mode for Zed and other editors' },
+  { path: 'crates/pi-coding-agent/docs/acp.md', slug: 'acp', group: 'Editors and tools', order: 31,
+    description: 'Use pi with any editor that supports the Agent Client Protocol (ACP). ACP mode is optimized for Paseo and Zed.' },
   { path: 'crates/pi-coding-agent/docs/acp-providers.md', slug: 'acp-agents', group: 'Editors and tools', order: 32 },
   { path: 'crates/pi-coding-agent/docs/rpc.md', slug: 'rpc', group: 'Editors and tools', order: 33 },
   { path: 'crates/pi-coding-agent/docs/marketplace.md', slug: 'marketplace', group: 'Extensions', order: 40 },
@@ -160,7 +161,7 @@ for (const file of FILES) {
     new URL(`${file.slug}.md`, docsDir),
     frontmatter({
       title: file.title ?? heading,
-      description: summary(body),
+      description: file.description ?? summary(body),
       group: file.group,
       order: file.order,
       source: file.path,
