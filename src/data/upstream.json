@@ -1641,7 +1641,7 @@
   "docsRefs": {
     "crates/pi-coding-agent/docs/install.md": "main",
     "crates/pi-coding-agent/docs/commands.md": "v1.4.7",
-    "crates/pi-coding-agent/docs/cli.md": "main",
+    "crates/pi-coding-agent/docs/cli.md": "v1.4.7",
     "crates/pi-coding-agent/docs/settings.md": "main",
     "crates/pi-coding-agent/docs/terminal.md": "main",
     "crates/pi-coding-agent/docs/status-line.md": "main",
