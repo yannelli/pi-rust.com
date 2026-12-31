@@ -1640,7 +1640,7 @@
   ],
   "docsRefs": {
     "crates/pi-coding-agent/docs/install.md": "main",
-    "crates/pi-coding-agent/docs/commands.md": "main",
+    "crates/pi-coding-agent/docs/commands.md": "v1.4.7",
     "crates/pi-coding-agent/docs/cli.md": "main",
     "crates/pi-coding-agent/docs/settings.md": "main",
     "crates/pi-coding-agent/docs/terminal.md": "main",
@@ -1652,7 +1652,7 @@
     "crates/pi-coding-agent/docs/acp.md": "main",
     "crates/pi-coding-agent/docs/acp-providers.md": "main",
     "crates/pi-coding-agent/docs/rpc.md": "main",
-    "crates/pi-coding-agent/docs/marketplace.md": "main",
+    "crates/pi-coding-agent/docs/marketplace.md": "v1.4.7",
     "docs/extensions/native-protocol.md": "main",
     "README.md": "v1.4.7",
     "docs/benchmarks/README.md": "main"

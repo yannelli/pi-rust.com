@@ -1,14 +1,14 @@
 ---
 title: "Extension marketplace"
-description: "The marketplace has native Rust extensions for pi-rust. Each release has a signed index and binary archives for the supported platforms."
+description: "The marketplace contains native Rust extensions for pi-rust. Each release has a signed index and binary archives for supported platforms."
 group: "Extensions"
 order: 40
 source: "crates/pi-coding-agent/docs/marketplace.md"
-ref: "main"
+ref: "v1.4.7"
 lead: false
 ---
 
-The marketplace has native Rust extensions for pi-rust. Each release has a signed index and binary archives for the supported platforms.
+The marketplace contains native Rust extensions for pi-rust. Each release has a signed index and binary archives for supported platforms.
 
 ## Find an extension
 
@@ -20,11 +20,11 @@ pi extensions info todo
 
 Search checks names, descriptions, and tags. Results show the release tag of each installed extension.
 
-For an extension from another repository, `pi extensions info` and the details in `/extensions` show a `Repository` line with the URL and the commit the binary was built from.
+Some extensions come from other repositories. For these, `pi extensions info` and the details in `/extensions` show a `Repository` line with the URL and the commit that the binary was built from.
 
-In interactive mode, `/extensions` shows the installed extensions and the marketplace. You can search, install, update, remove, enable, and disable extensions there. The [/extensions](/docs/commands/#extensions) section lists the keys.
+In interactive mode, `/extensions` shows the installed extensions and the marketplace. You can search, install, update, remove, enable, and disable extensions there. The [/extensions](/docs/commands/#extensions) section gives the keys.
 
-The Installed tab shows **Native port** for a running npm extension when the signed marketplace index lists its exact installed version under `npmParity` and a compatible binary exists. pi does not suggest partial ports or ports you already installed. To switch, disable the npm package, install the suggested extension from Marketplace, and reload. pi never switches on its own.
+The Installed tab shows **Native port** for a running npm extension when the signed marketplace index lists its exact installed version under `npmParity` and a compatible binary is available. Pi doesn't suggest partial ports or ports you already installed. To switch, disable the npm package, install the suggested extension from Marketplace, and reload. Pi never switches automatically.
 
 ## Install an extension
 
@@ -41,7 +41,7 @@ To select a release, add its tag:
 pi install marketplace:todo@v0.1.0
 ```
 
-A source with a tag stays on that release. Install the source without a tag to return to the latest release.
+A source with a tag stays on that release. Install the source without a tag to use the latest release again.
 
 Add `-l` to save the source in project settings. The project must be trusted. Marketplace package files and binaries stay in the agent directory.
 
@@ -55,11 +55,11 @@ pi remove marketplace:todo
 
 Updates select the latest release for sources without a tag. A plain `pi update` updates pi itself.
 
-Removal deletes the generated package directory and the cached binaries that no installed marketplace package uses.
+Removal deletes the generated package directory. It also deletes cached binaries that no installed marketplace package uses.
 
 ## Verification and storage
 
-pi checks the Ed25519 signature over the exact index bytes, then the schema, protocol, minimum pi version, and platform.
+pi checks the Ed25519 signature over the exact index bytes. It then checks the schema, protocol, minimum pi version, and platform.
 Before it extracts an archive, pi checks its SHA-256 digest and byte count against the signed index.
 
 Supported targets:
@@ -84,4 +84,4 @@ To use another asset base URL, set `PI_MARKETPLACE_URL`. The public key and sign
 
 The signature file is `index.json.sig` next to the index. Binary URLs come from the signed index.
 
-With `PI_OFFLINE=1`, pi uses installed extensions without a download. Search and new installs need network access. In `/extensions`, the Marketplace tab shows `Marketplace unavailable:` with the error, and the Installed tab keeps working.
+With `PI_OFFLINE=1`, pi uses installed extensions without a download. Search and new installs need network access. In `/extensions`, the Marketplace tab shows `Marketplace unavailable:` with the error, and the Installed tab continues to work.
