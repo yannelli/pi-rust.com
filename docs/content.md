@@ -21,11 +21,14 @@ The site states nothing that the [pi-rust repository](https://github.com/yannell
 | `src/content/pages/changelog.md` | `CHANGELOG.md` |
 | `src/content/pages/benchmarks.md` | `docs/benchmarks/README.md` |
 | `src/data/upstream.json` | Release metadata, star count and benchmark medians |
+| `src/data/schemas/*.schema.json` | `crates/pi-coding-agent/schemas/`, served at `/schemas/<file>` |
 
 > [!WARNING]
-> Never edit `src/content/` or `src/data/upstream.json` by hand; the next sync overwrites them. Fix a wrong doc in yannelli/pi-rust, then sync.
+> Never edit `src/content/`, `src/data/upstream.json`, or `src/data/schemas/` by hand; the next sync overwrites them. Fix a wrong doc in yannelli/pi-rust, then sync.
 
 The benchmark chart uses median batch peaks, CPU time and time to first request from `docs/benchmarks/data/results.json`. The sync checks the peaks against both memory tables in the report. A report that links to `data/scale.json` adds separate views for larger batches and synchronized runs. Missing measurements appear as “Not tested”.
+
+The schemas are read at the release tag. Until a release has them, the sync reads them from `main`. Each schema's `$id` must be its URL on pi-rust.com, or the sync fails. Editors fetch them from `/schemas/`, which allows requests from any origin.
 
 ### Docs Fixes Between Releases
 

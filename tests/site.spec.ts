@@ -239,6 +239,18 @@ test('llms.txt and robots.txt are served for crawlers', async ({ request }) => {
   expect(robots).toContain('Sitemap: https://pi-rust.com/sitemap-index.xml');
 });
 
+test('configuration schemas are served at their $id', async ({ request }) => {
+  for (const name of ['settings', 'models', 'keybindings', 'theme', 'appearance', 'mcp']) {
+    const response = await request.get(`/schemas/${name}.schema.json`);
+    expect(response.status(), name).toBe(200);
+    expect(response.headers()['content-type']).toContain('json');
+    expect(response.headers()['access-control-allow-origin']).toBe('*');
+    const schema = await response.json();
+    expect(schema.$id).toBe(`https://pi-rust.com/schemas/${name}.schema.json`);
+    expect(schema.$schema).toBe('https://json-schema.org/draft/2020-12/schema');
+  }
+});
+
 test('unknown pages are noindex', async ({ page }) => {
   await page.goto('/no-such-page/');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
