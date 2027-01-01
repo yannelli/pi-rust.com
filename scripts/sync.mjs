@@ -237,6 +237,35 @@ async function parityReport() {
   };
 }
 
+/**
+ * The configuration schemas, served at /schemas/<file>. They are read at the release tag; until a
+ * release has them, from main.
+ */
+const SCHEMA_DIR = 'crates/pi-coding-agent/schemas';
+async function schemaListing() {
+  // PI_RUST_REF previews a branch, as it does for the docs. Do not commit its output.
+  for (const ref of process.env.PI_RUST_REF ? [process.env.PI_RUST_REF] : [tag, 'main']) {
+    const response = await fetch(`https://api.github.com/repos/${REPO}/contents/${SCHEMA_DIR}?ref=${ref}`, { headers });
+    if (response.status === 404) continue;
+    if (!response.ok) throw new Error(`GitHub ${SCHEMA_DIR} at ${ref}: ${response.status}`);
+    const files = (await response.json()).map((entry) => entry.name).filter((name) => name.endsWith('.schema.json'));
+    return { ref, files };
+  }
+  throw new Error(`${SCHEMA_DIR} is missing at ${tag} and main`);
+}
+
+const schemas = await schemaListing();
+refs[SCHEMA_DIR] = schemas.ref;
+const schemasDir = new URL('src/data/schemas/', root);
+await rm(schemasDir, { recursive: true, force: true });
+await mkdir(schemasDir, { recursive: true });
+for (const file of schemas.files) {
+  const text = await raw(`${SCHEMA_DIR}/${file}`, schemas.ref);
+  const id = JSON.parse(text).$id;
+  if (id !== `https://pi-rust.com/schemas/${file}`) throw new Error(`${file} at ${schemas.ref} has the $id ${id}`);
+  await writeFile(new URL(file, schemasDir), text);
+}
+
 let parity;
 try {
   parity = await parityReport();
@@ -283,4 +312,6 @@ await writeFile(
 );
 
 const written = await readdir(docsDir);
-console.log(`Synced ${written.length} docs pages, ${releases.length} releases, and the benchmark at ${tag}.`);
+console.log(
+  `Synced ${written.length} docs pages, ${releases.length} releases, and the benchmark at ${tag}, and ${schemas.files.length} schemas at ${schemas.ref}.`
+);

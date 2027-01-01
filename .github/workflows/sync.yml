@@ -45,7 +45,8 @@ jobs:
           latest=$(jq -r .tag src/data/upstream.json)
           live=$(curl -fsS --max-time 20 https://pi-rust.com/version.json | jq -r .tag) || live=none
           changed=false
-          git diff --quiet -- src/content src/data || changed=true
+          # git status, not git diff: a new synced file is untracked until the commit step adds it.
+          [ -z "$(git status --porcelain -- src/content src/data)" ] || changed=true
           update=false
           if [ "$changed" = true ] || [ "$latest" != "$live" ] || [ "${{ inputs.force }}" = true ]; then update=true; fi
           echo "latest $latest, live $live, content changed: $changed"
@@ -67,7 +68,7 @@ jobs:
       - name: Commit the content
         if: steps.check.outputs.update == 'true'
         run: |
-          if git diff --quiet -- src/content src/data public/og; then exit 0; fi
+          if [ -z "$(git status --porcelain -- src/content src/data public/og)" ]; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add src/content src/data public/og
